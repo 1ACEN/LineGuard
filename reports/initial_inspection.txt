@@ -1,0 +1,217 @@
+
+data\raw\LG-D01\xinan_completed_data.csv.zip/xinan_completed_data.csv
+First five rows:
+               date  PT_8313A.AV_0#  PT_8313B.AV_0#  PT_8313C.AV_0#  PT_8313D.AV_0#  PT_8313E.AV_0#  PT_8313F.AV_0#  PTCA_8322A.AV_0#  PTCA_8324.AV_0#  TE_8319A.AV_0#  TE_8319B.AV_0#  TE_8313B.AV_0#  TE_8303.AV_0#  TE_8304.AV_0#  TV_8329ZC.AV_0#  FT_8301.AV_0#  FT_8302.AV_0#  FT_8306A.AV_0#  AIR_8301A.AV_0#  FT_8306B.AV_0#  AIR_8301B.AV_0#  YFJ3_AI.AV_0#  YFJ3_ZD1.AV_0#  YFJ3_ZD2.AV_0#  SXLTCYZ.AV_0#  SXLTCYY.AV_0#  ZCLCCY.AV_0#  YCLCCY.AV_0#  YJJWSLL.AV_0#  ZZQBCHLL.AV_0#  TE_8332A.AV_0#
+2022-03-27 14:28:54         -142.28         -179.46         -150.68         -118.53         -142.62         -147.65               9.7             9.36          352.50          379.46          774.08         211.05         222.69            17.05       47312.49       20451.36          723.54             1.81          586.57             1.82          22.79            5.60            7.62        -129.15        -365.90      10667.39      10637.20           2.78           60.89          538.29
+2022-03-27 14:28:59         -142.79         -187.01         -149.33          -96.88         -135.32         -154.28               9.7             9.36          352.50          379.46          774.14         211.02         222.66            17.06       47093.44       19469.45          716.31             1.81          600.27             1.82          22.78            5.16            7.91        -129.15        -365.90      10667.39      10637.20           2.78           60.89          538.29
+2022-03-27 14:29:04         -135.23         -195.32         -146.90         -101.83         -156.13         -136.83               9.7             9.36          352.50          379.46          774.08         210.98         222.63            17.06       47659.94       21148.14          725.90             1.81          590.70             1.80          22.83            5.52            6.34        -125.63        -356.84      10683.86      10678.77           2.78           60.57          538.25
+2022-03-27 14:29:09         -147.23         -202.96         -154.28         -112.57         -164.44         -145.64               9.7             9.36          352.50          379.46          774.34         210.95         222.63            17.06       47159.53       20409.82          715.61             1.81          599.11             1.77          22.77            5.63           11.55        -125.63        -356.84      10683.86      10678.77           2.78           60.57          538.25
+2022-03-27 14:29:14         -147.91         -204.55         -147.99         -126.92         -160.66         -140.44               9.7             9.36          352.56          379.46          774.68         210.88         222.59            17.06       46381.55       19089.90          705.36             1.81          610.09             1.77          22.81            5.11            7.11        -135.03        -371.02      10808.68      10664.25           2.79           60.59          538.25
+Shape: 86400 rows x 31 columns
+                    types  missing
+date                  str        0
+PT_8313A.AV_0#    float64        0
+PT_8313B.AV_0#    float64        0
+PT_8313C.AV_0#    float64        0
+PT_8313D.AV_0#    float64        0
+PT_8313E.AV_0#    float64        0
+PT_8313F.AV_0#    float64        0
+PTCA_8322A.AV_0#  float64        0
+PTCA_8324.AV_0#   float64        0
+TE_8319A.AV_0#    float64        0
+TE_8319B.AV_0#    float64        0
+TE_8313B.AV_0#    float64        0
+TE_8303.AV_0#     float64        0
+TE_8304.AV_0#     float64        0
+TV_8329ZC.AV_0#   float64        0
+FT_8301.AV_0#     float64        0
+FT_8302.AV_0#     float64        0
+FT_8306A.AV_0#    float64        0
+AIR_8301A.AV_0#   float64        0
+FT_8306B.AV_0#    float64        0
+AIR_8301B.AV_0#   float64        0
+YFJ3_AI.AV_0#     float64        0
+YFJ3_ZD1.AV_0#    float64        0
+YFJ3_ZD2.AV_0#    float64        0
+SXLTCYZ.AV_0#     float64        0
+SXLTCYY.AV_0#     float64        0
+ZCLCCY.AV_0#      float64        0
+YCLCCY.AV_0#      float64        0
+YJJWSLL.AV_0#     float64        0
+ZZQBCHLL.AV_0#    float64        0
+TE_8332A.AV_0#    float64        0
+
+data\raw\LG-D01\xinan_uncompleted_data.csv.zip/xinan_uncompleted_data.csv
+First five rows:
+               date  PT_8313A.AV_0#  PT_8313B.AV_0#  PT_8313C.AV_0#  PT_8313D.AV_0#  PT_8313E.AV_0#  PT_8313F.AV_0#  PTCA_8322A.AV_0#  PTCA_8324.AV_0#  TE_8319A.AV_0#  TE_8319B.AV_0#  TE_8313B.AV_0#  TE_8303.AV_0#  TE_8304.AV_0#  TV_8329ZC.AV_0#  FT_8301.AV_0#  FT_8302.AV_0#  FT_8306A.AV_0#  AIR_8301A.AV_0#  FT_8306B.AV_0#  AIR_8301B.AV_0#  YFJ3_AI.AV_0#  YFJ3_ZD1.AV_0#  YFJ3_ZD2.AV_0#  SXLTCYZ.AV_0#  SXLTCYY.AV_0#  ZCLCCY.AV_0#  YCLCCY.AV_0#  YJJWSLL.AV_0#  ZZQBCHLL.AV_0#  TE_8332A.AV_0#
+2022-03-27 14:28:54         -142.28         -179.46         -150.68         -118.53         -142.62         -147.65               9.7             9.36          352.50          379.46          774.08         211.05         222.69            17.05       47312.49       20451.36          723.54             1.81          586.57             1.82          22.79            5.60            7.62        -129.15        -365.90      10667.39      10637.20           2.78           60.89          538.29
+2022-03-27 14:28:59         -142.79         -187.01         -149.33          -96.88         -135.32         -154.28               9.7             9.36          352.50          379.46          774.14         211.02         222.66            17.06       47093.44       19469.45          716.31             1.81          600.27             1.82          22.78            5.16            7.91        -129.15        -365.90      10667.39      10637.20           2.78           60.89          538.29
+2022-03-27 14:29:04         -135.23         -195.32         -146.90         -101.83         -156.13         -136.83               9.7             9.36          352.50          379.46          774.08         210.98         222.63            17.06       47659.94       21148.14          725.90             1.81          590.70             1.80          22.83            5.52            6.34        -125.63        -356.84      10683.86      10678.77           2.78           60.57          538.25
+2022-03-27 14:29:09         -147.23         -202.96         -154.28         -112.57         -164.44         -145.64               9.7             9.36          352.50          379.46          774.34         210.95         222.63            17.06       47159.53       20409.82          715.61             1.81          599.11             1.77          22.77            5.63           11.55        -125.63        -356.84      10683.86      10678.77           2.78           60.57          538.25
+2022-03-27 14:29:14         -147.91         -204.55         -147.99         -126.92         -160.66         -140.44               9.7             9.36          352.56          379.46          774.68         210.88         222.59            17.06       46381.55       19089.90          705.36             1.81          610.09             1.77          22.81            5.11            7.11        -135.03        -371.02      10808.68      10664.25           2.79           60.59          538.25
+Shape: 86400 rows x 31 columns
+                    types  missing
+date                  str        0
+PT_8313A.AV_0#    float64        0
+PT_8313B.AV_0#    float64        0
+PT_8313C.AV_0#    float64        0
+PT_8313D.AV_0#    float64        0
+PT_8313E.AV_0#    float64        0
+PT_8313F.AV_0#    float64        0
+PTCA_8322A.AV_0#  float64        0
+PTCA_8324.AV_0#   float64        0
+TE_8319A.AV_0#    float64        0
+TE_8319B.AV_0#    float64        0
+TE_8313B.AV_0#    float64        0
+TE_8303.AV_0#     float64        0
+TE_8304.AV_0#     float64        0
+TV_8329ZC.AV_0#   float64        0
+FT_8301.AV_0#     float64        0
+FT_8302.AV_0#     float64        0
+FT_8306A.AV_0#    float64        0
+AIR_8301A.AV_0#   float64        0
+FT_8306B.AV_0#    float64        0
+AIR_8301B.AV_0#   float64        0
+YFJ3_AI.AV_0#     float64        0
+YFJ3_ZD1.AV_0#    float64        0
+YFJ3_ZD2.AV_0#    float64        0
+SXLTCYZ.AV_0#     float64        0
+SXLTCYY.AV_0#     float64        0
+ZCLCCY.AV_0#      float64        0
+YCLCCY.AV_0#      float64        0
+YJJWSLL.AV_0#     float64       30
+ZZQBCHLL.AV_0#    float64        0
+TE_8332A.AV_0#    float64        0
+
+data\raw\LG-D02\download.zip/industrial_dataset.csv
+First five rows:
+         Timestamp  Main steam flow (t/h)  Main steam temperature (boiler side) (℃)  Main steam pressure (boiler side) (Mpa)  Reheat steam temperature (boiler side) (℃)  Superheater desuperheating water flow (t/h)  Reheater desuperheating water flow (t/h)  Feedwater temperature (℃)  Feedwater flow (t/h)  Flue gas temperature (℃)  Boiler oxygen level (%)  Main steam temperature (turbine side) (℃)  Main steam pressure (turbine side) (MPa)  Reheat steam temperature (turbine side) (℃)  Reheat steam pressure (turbine side) (MPa)  Control stage pressure (Mpa)  High exhaust pressure (Mpa)  Feedwater pressure (MPa)  Condenser vacuum (kPa)  Circulating water outlet temperature (℃)  SO2 (mg/m3)  Nox (mg/m3)  CO (mg/m3)    CO2 (ppm)   O2 (%)  Velocity (m/s)  Temp. (°C)  Pressure (Kpa)  Flow rate (KNm3/h)  Opacity (%)  Dust (mg/m3)  Boiler Eff (%)  Entalphy inlet MS (kj/kg)  Entropi Inlet MS (Kj/Kg (Deg C))  Cold Reheat Pressure (Mpa)  Cold Reheat Temperature (°C)  Entalphy Cold Reheat (kj/kg)  Entalphy Isentropis Cold Reheat (kj/kg)  ΔP aktual (Kj/Kg)  ΔHP isentropis (Kj/Kg)  HP Turbine eff (%)  O2 in APH (%)  O2 Out APH (%)  Refference Temperature (°C)  Flue Gas in Temperature (°C)  APH Leakage (%)  Corrected Flue Gas Out Temperature (°C)  APH Effectiveness (%)  Coal Flow (t/h)  Energy Input From Boiler (Kcal/h)  NTHR (Kcal/Kwh)  NPHR (Kcal/Kwh)  Gross Load (MW)  Nett Load (MW)  HHV (Kcal/Kg)
+2022-01-01 0:00:00             831.910828                                566.878717                                14.446013                                  565.074076                                    89.133230                                  3.534005                 230.563896            838.034849                126.556083                 4.481404                                 564.455152                                 14.361622                                   565.074076                                    1.968323                     10.400037                     2.196068                 15.674229              -92.337244                                 35.963294   452.971876   179.237019   -6.249204 95367.790192 6.507979       12.088643   96.226219       -0.249147          465.207243    49.698700     19.677934       93.503248                3501.326482                          6.600039                    2.198883                    317.594075                   3059.581815                              2953.033708         441.744667              548.292774           80.568322       4.567314        5.118805                    31.583195                    356.700636         3.145248                               129.543482              69.868837       168.518184                       7.175504e+08      2566.008735      2744.296044       295.240527      279.649889    4258.000000
+2022-01-01 0:10:00             832.522069                                566.959967                                14.474907                                  564.877278                                    85.857222                                  4.352339                 230.579426            838.411302                127.020317                 4.466043                                 564.600973                                 14.390409                                   564.877278                                    1.969877                     10.406928                     2.197694                 15.708327              -92.332010                                 36.000515   451.955630   191.995631   -5.098252 95990.049235 6.511121       12.088985   92.966537       -0.241896          465.220400    49.698697     18.714870       93.497139                3501.258556                          6.599119                    2.202234                    317.709136                   3059.761236                              2952.890075         441.497320              548.368481           80.513099       4.560252        5.133138                    31.712064                    357.494621         3.270540                               130.138310              69.786889       167.194722                       7.119145e+08      2543.645818      2720.556496       295.522844      279.885623    4257.996387
+2022-01-01 0:20:00             831.882230                                566.977780                                14.561818                                  564.923357                                    80.248958                                  4.215078                 230.526694            838.058008                126.655042                 4.453132                                 564.687846                                 14.479231                                   564.923357                                    1.968248                     10.389201                     2.196007                 15.798910              -92.344963                                 35.978460   455.604788   203.384037   -2.964671 97202.877524 6.550282       12.088763   91.322744       -0.239330          465.211858    49.700101     15.986343       93.497776                3500.453074                          6.595631                    2.198887                    317.532601                   3059.439246                              2950.632492         441.013828              549.820583           80.212730       4.532754        5.156204                    31.162509                    359.485442         3.564435                               130.058288              69.877082       165.787834                       7.059043e+08      2527.455845      2703.216962       295.093870      279.289591    4257.876726
+2022-01-01 0:30:00             832.975865                                566.749708                                14.636212                                  564.928633                                    77.198160                                  3.636971                 230.547290            838.435509                125.404809                 4.419159                                 564.439842                                 14.554630                                   564.928633                                    1.970745                     10.380216                     2.198789                 15.873325              -92.387416                                 35.853254   457.758385   208.833929   -1.028697 97938.757577 6.590462       12.082452   91.163181       -0.239910          464.969007    49.701960     12.154963       93.539664                3499.117029                          6.591880                    2.199013                    317.191438                   3058.646328                              2948.599042         440.470702              550.517988           80.011260       4.485333        5.166257                    31.044873                    360.450331         3.894965                               129.075632              70.244200       165.943615                       7.063279e+08      2531.194330      2705.984839       295.123758      279.033867    4256.418966
+2022-01-01 0:40:00             835.074332                                566.507266                                14.625856                                  564.860907                                    80.485476                                  3.230252                 230.620138            839.703231                123.778227                 4.421077                                 564.117615                                 14.542388                                   564.860907                                    1.975938                     10.393423                     2.204388                 15.857676              -92.424845                                 35.755708   452.457112   213.339903   -0.177406 97958.260854 6.625441       12.054904   89.440645       -0.235771          463.908869    49.703167      8.882283       93.627757                3498.574566                          6.591538                    2.203771                    317.071086                   3058.244375                              2948.915782         440.330192              549.658784           80.110358       4.469492        5.173391                    31.829867                    358.213968         4.027866                               127.479518              70.700485       166.886946                       7.092670e+08      2539.170644      2711.965413       295.661029      279.307840    4249.888012
+Shape: 50091 rows x 55 columns
+                                               types  missing
+Timestamp                                        str        0
+Main steam flow (t/h)                        float64        0
+Main steam temperature (boiler side) (℃)     float64        0
+Main steam pressure (boiler side) (Mpa)      float64        0
+Reheat steam temperature (boiler side) (℃)   float64        0
+Superheater desuperheating water flow (t/h)  float64        0
+Reheater desuperheating water flow (t/h)     float64        0
+Feedwater temperature (℃)                    float64        0
+Feedwater flow (t/h)                         float64        0
+Flue gas temperature (℃)                     float64        0
+Boiler oxygen level (%)                      float64        0
+Main steam temperature (turbine side) (℃)    float64        0
+Main steam pressure (turbine side) (MPa)     float64        0
+Reheat steam temperature (turbine side) (℃)  float64        0
+Reheat steam pressure (turbine side) (MPa)   float64        0
+Control stage pressure (Mpa)                 float64        0
+High exhaust pressure (Mpa)                  float64        0
+Feedwater pressure (MPa)                     float64        0
+Condenser vacuum (kPa)                       float64        0
+Circulating water outlet temperature (℃)     float64        0
+SO2 (mg/m3)                                  float64        0
+Nox (mg/m3)                                  float64        0
+CO (mg/m3)                                   float64        0
+CO2 (ppm)                                    float64        0
+O2 (%)                                       float64        0
+Velocity (m/s)                               float64        0
+Temp. (°C)                                   float64        0
+Pressure (Kpa)                               float64        0
+Flow rate (KNm3/h)                           float64        0
+Opacity (%)                                  float64        0
+Dust (mg/m3)                                 float64        0
+Boiler Eff (%)                               float64        0
+Entalphy inlet MS (kj/kg)                    float64        0
+Entropi Inlet MS (Kj/Kg (Deg C))             float64        0
+Cold Reheat Pressure (Mpa)                   float64        0
+Cold Reheat Temperature (°C)                 float64        0
+Entalphy Cold Reheat (kj/kg)                 float64        0
+Entalphy Isentropis Cold Reheat (kj/kg)      float64        0
+ΔP aktual (Kj/Kg)                            float64        0
+ΔHP isentropis (Kj/Kg)                       float64        0
+HP Turbine eff (%)                           float64        0
+O2 in APH (%)                                float64        0
+O2 Out APH (%)                               float64        0
+Refference Temperature (°C)                  float64        0
+Flue Gas in Temperature (°C)                 float64        0
+APH Leakage (%)                              float64        0
+Corrected Flue Gas Out Temperature (°C)      float64        0
+APH Effectiveness (%)                        float64        0
+Coal Flow (t/h)                              float64        0
+Energy Input From Boiler (Kcal/h)            float64        0
+NTHR (Kcal/Kwh)                              float64        0
+NPHR (Kcal/Kwh)                              float64        0
+Gross Load (MW)                              float64        0
+Nett Load (MW)                               float64        0
+HHV (Kcal/Kg)                                float64        0
+
+data\raw\LG-D05\download.zip/dataset_combined_final.xlsm / Sheet1
+First five rows:
+ Unnamed: 0    Tanggal  Main steam flow (t/h)  Main steam temperature (boiler side) (℃)  Main steam pressure (boiler side) (Mpa)  Reheat steam temperature (boiler side) (℃)  Superheater desuperheating water flow (t/h)  Reheater desuperheating water flow (t/h)  Feedwater temperature (℃)  Feedwater flow (t/h)  Flue gas temperature (℃)  Boiler oxygen level (%)  Main steam temperature (turbine side) (℃)  Main steam pressure (turbine side) (MPa)  Reheat steam temperature (turbine side) (℃)  Reheat steam pressure (turbine side) (MPa)  Control stage pressure (Mpa)  High exhaust pressure (Mpa)  Feedwater pressure (MPa)  Condenser vacuum (kPa)  Circulating water outlet temperature (℃)  SO2 (mg/m3)  Nox (mg/m3)  CO (mg/m3)    CO2 (ppm)   O2 (%)  Velocity (m/s)  Temp. (°C)  Pressure (Kpa)  Flow rate (KNm3/h)  Opacity (%)  Dust (mg/m3)  Boiler Eff (%)  Entalphy inlet MS (kj/kg)  Entropi Inlet MS (Kj/Kg (Deg C))  Cold Reheat Pressure (Mpa)  Cold Reheat Temperature (°C)  Entalphy Cold Reheat (kj/kg)  Entalphy Isentropis Cold Reheat (kj/kg)  ΔP aktual (Kj/Kg)  ΔHP isentropis (Kj/Kg)  HP Turbine eff (%)  O2 in APH (%)  O2 Out APH (%)  Refference Temperature (°C)  Flue Gas in Temperature (°C)  APH Leakage (%)  Corrected Flue Gas Out Temperature (°C)  APH Effectiveness (%)  Coal Flow (t/h)  Energy Input From Boiler (Kcal/h)  NTHR (Kcal/Kwh)  NPHR (Kcal/Kwh)  Gross Load (MW)  Nett Load (MW)  HHV (Kcal/Kg)
+          1 2024-01-01             829.895767                                566.840549                                14.459605                                  565.474815                                    90.976032                                  2.016360                 230.481989            837.281693                125.732829                 4.514952                                 564.388241                                 14.376631                                   565.474815                                    1.963299                     10.377581                     2.190786                 15.681775              -92.340199                                 35.935671   456.605493   167.734420   -6.699968 95354.412916 6.527947       12.092121   99.870412       -0.257799          465.341074    49.699118     19.732348           93.51                3501.092170                          6.599359                        2.19                        317.32                   3059.177529                              2951.716118         441.914641              549.376052           80.439371       4.568333           5.115                         31.0                    356.550000         3.116883                               128.685541              69.993690          169.409                        721343522.0      2587.779451      2767.382581           294.35          278.75         4258.0
+          2 2024-01-02             836.935916                                566.881735                                14.382862                                  564.155584                                    86.844876                                  6.940147                 230.774681            839.599386                128.302361                 4.398095                                 564.466986                                 14.294854                                   564.155584                                    1.980802                     10.452863                     2.209205                 15.622805              -92.339653                                 35.985531   444.484792   198.133241   -6.058346 94778.118596 6.452622       12.076825   89.581516       -0.233017          464.752438    49.697850     20.298345           93.49                3501.953177                          6.602637                        2.22                        318.22                   3060.483726                              2956.700407         441.469451              545.252770           80.966017       4.568333           5.115                         33.0                    356.550000         3.116883                               131.272824              69.626696          167.379                        712699782.0      2528.380098      2704.439082           297.41          281.88         4258.0
+          3 2024-01-03             828.634270                                567.291646                                14.598511                                  565.344131                                    82.290412                                  2.826383                 230.406344            838.675835                126.813926                 4.545360                                 565.130164                                 14.516321                                   565.344131                                    1.960414                     10.385078                     2.187680                 15.832380              -92.284749                                 36.173967   454.784334   207.309461   -2.773781 98286.309894 6.559136       12.113345   90.156248       -0.236097          466.157865    49.697797     16.580269           93.50                3500.927098                          6.595116                        2.19                        317.46                   3059.500908                              2949.404492         441.426190              551.522607           80.037733       4.558333           5.175                         31.0                    358.411667         3.529412                               130.195594              69.703097          164.882                        702067556.0      2522.247372      2697.590772           294.11          278.35         4258.0
+          4 2024-01-04             830.700920                                566.777897                                14.672297                                  564.914579                                    66.461621                                  4.887414                 230.403508            833.893038                125.703665                 4.357049                                 564.462516                                 14.595465                                   564.914579                                    1.965160                     10.317235                     2.192731                 15.916663              -92.436082                                 35.708826   470.048153   208.889120    0.000415 98038.119912 6.637863       12.048516   93.239613       -0.247645          463.663044    49.706836     11.810294           93.45                3498.838651                          6.590498                        2.19                        317.24                   3058.992720                              2946.892855         439.845931              551.945796           79.690059       4.478333           5.180                         29.0                    365.730000         4.017176                               129.588421              70.127871          163.784                        697392272.0      2508.605295      2684.435843           294.01          278.00         4258.0
+          5 2024-01-05             840.836756                                566.164801                                14.718665                                  564.701515                                    85.227666                                  1.688371                 230.921149            846.458445                123.795018                 4.378293                                 563.796663                                 14.632376                                   564.701515                                    1.989364                     10.474723                     2.219056                 15.952585              -92.398878                                 35.782587   446.734282   210.277595    0.000000 98310.816290 6.537821       12.155156   90.455688       -0.235333          467.766864    49.697363      7.745025           93.70                3496.751873                          6.586680                        2.22                        316.53                   3056.571453                              2947.987199         440.180420              548.764674           80.212966       4.388333           5.135                         34.0                    356.241667         4.262607                               127.622627              70.946455          170.533                        726129514.0      2582.803991      2756.461036           297.75          281.14         4258.0
+Shape: 93 rows x 56 columns
+                                                      types  missing
+Unnamed: 0                                            int64        0
+Tanggal                                      datetime64[us]        2
+Main steam flow (t/h)                               float64        2
+Main steam temperature (boiler side) (℃)            float64        2
+Main steam pressure (boiler side) (Mpa)             float64        2
+Reheat steam temperature (boiler side) (℃)          float64        2
+Superheater desuperheating water flow (t/h)         float64        2
+Reheater desuperheating water flow (t/h)            float64        2
+Feedwater temperature (℃)                           float64        2
+Feedwater flow (t/h)                                float64        2
+Flue gas temperature (℃)                            float64        2
+Boiler oxygen level (%)                             float64        2
+Main steam temperature (turbine side) (℃)           float64        2
+Main steam pressure (turbine side) (MPa)            float64        2
+Reheat steam temperature (turbine side) (℃)         float64        2
+Reheat steam pressure (turbine side) (MPa)          float64        2
+Control stage pressure (Mpa)                        float64        2
+High exhaust pressure (Mpa)                         float64        2
+Feedwater pressure (MPa)                            float64        2
+Condenser vacuum (kPa)                              float64        2
+Circulating water outlet temperature (℃)            float64        2
+SO2 (mg/m3)                                         float64        2
+Nox (mg/m3)                                         float64        2
+CO (mg/m3)                                          float64        2
+CO2 (ppm)                                           float64        2
+O2 (%)                                              float64        2
+Velocity (m/s)                                      float64        2
+Temp. (°C)                                          float64        2
+Pressure (Kpa)                                      float64        2
+Flow rate (KNm3/h)                                  float64        2
+Opacity (%)                                         float64        2
+Dust (mg/m3)                                        float64        2
+Boiler Eff (%)                                      float64        2
+Entalphy inlet MS (kj/kg)                           float64        2
+Entropi Inlet MS (Kj/Kg (Deg C))                    float64        2
+Cold Reheat Pressure (Mpa)                          float64        2
+Cold Reheat Temperature (°C)                        float64        2
+Entalphy Cold Reheat (kj/kg)                        float64        2
+Entalphy Isentropis Cold Reheat (kj/kg)             float64        2
+ΔP aktual (Kj/Kg)                                   float64        2
+ΔHP isentropis (Kj/Kg)                              float64        2
+HP Turbine eff (%)                                  float64        2
+O2 in APH (%)                                       float64        2
+O2 Out APH (%)                                      float64        2
+Refference Temperature (°C)                         float64        2
+Flue Gas in Temperature (°C)                        float64        2
+APH Leakage (%)                                     float64        2
+Corrected Flue Gas Out Temperature (°C)             float64        2
+APH Effectiveness (%)                               float64        2
+Coal Flow (t/h)                                     float64        2
+Energy Input From Boiler (Kcal/h)                   float64        2
+NTHR (Kcal/Kwh)                                     float64        2
+NPHR (Kcal/Kwh)                                     float64        2
+Gross Load (MW)                                     float64        2
+Nett Load (MW)                                      float64        2
+HHV (Kcal/Kg)                                       float64        2
