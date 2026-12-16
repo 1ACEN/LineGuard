@@ -1,0 +1,47 @@
+{
+  "ANN": {
+    "validation_mae": 0.13529914617538452,
+    "test_mae": 0.14510484039783478,
+    "test_rmse": 0.18927942216396332
+  },
+  "CNN": {
+    "validation_mae": 0.1430077701807022,
+    "test_mae": 0.1530211716890335,
+    "test_rmse": 0.20301547646522522
+  },
+  "RNN": {
+    "validation_mae": 0.16172656416893005,
+    "test_mae": 0.17337070405483246,
+    "test_rmse": 0.23492129147052765
+  },
+  "LSTM": {
+    "validation_mae": 0.16167137026786804,
+    "test_mae": 0.17755241692066193,
+    "test_rmse": 0.23587989807128906
+  },
+  "GRU": {
+    "validation_mae": 0.1589893102645874,
+    "test_mae": 0.17344823479652405,
+    "test_rmse": 0.23238089680671692
+  },
+  "TCN": {
+    "validation_mae": 0.14284035563468933,
+    "test_mae": 0.15038268268108368,
+    "test_rmse": 0.19561228156089783
+  },
+  "Transformer": {
+    "validation_mae": 0.1989472359418869,
+    "test_mae": 0.22499963641166687,
+    "test_rmse": 0.31786543130874634
+  },
+  "GNN": {
+    "validation_mae": 0.22502198815345764,
+    "test_mae": 0.25696122646331787,
+    "test_rmse": 0.34690913558006287
+  },
+  "autoencoder": {
+    "calibration_threshold": 0.7280512452125549,
+    "test_alarm_fraction": 0.006327160493827161,
+    "reference": "training rows within publisher outlet temperature band"
+  }
+}

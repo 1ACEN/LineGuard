@@ -1,26 +1,80 @@
 # LineGuard
 
-LineGuard is a decision-support project for industrial thermal systems. Sprint 1 starts with observed boiler telemetry. The Day 1 inspection and exploration notebook preserve the original tags, row order and missing observations.
+LineGuard is a read-only decision-support application for boiler operations. It forecasts outlet steam temperature one minute ahead, shows which sensor readings contributed to an alert, and estimates the fuel, cost, and emissions impact of operating scenarios.
 
-## Reproduce the Day 1 workspace
+The dashboard uses historical coal-fired boiler telemetry for replay. Separate workspaces cover simulated equipment faults, steam-line monitoring, and adjustable thermal and fuel-cost calculations.
 
-Run these commands from the repository root in PowerShell with Python 3.11 installed.
+## Setup and run times
+
+| Operation | Typical timing |
+| --- | --- |
+| First-time setup | Allow time for Python dependencies, several hundred MB of datasets, and the first Docker image build. Downloads depend on the connection. |
+| Training | Allow several minutes for a full CPU run. DVC reruns stages when their inputs or outputs change. |
+| Restarting the demo | With the image and model artifacts available, startup usually takes seconds to a minute. |
+| Boiler replay | Each sample represents 5 seconds. A 240-sample view covers about 20 minutes of recorded operation. |
+| Temperature forecasting | The model uses 24 readings to predict 60 seconds ahead. |
+
+### Build from a fresh checkout
+
+Use Python 3.11 and Docker Desktop. Run the following in PowerShell from the repository root. The training dependency lock targets Windows with CPU PyTorch. The Docker image uses the Linux serving dependencies.
 
 ```powershell
-py -3.11 scripts/init_workspace.py
 py -3.11 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install --upgrade pip
+& $python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
 & $python -m pip install -r requirements.txt
+& $python scripts/init_workspace.py
 & $python scripts/download_data.py
-& $python -X utf8 scripts/inspect_data.py
-& $python -m jupyterlab notebooks/01_LG_D01_Data_Exploration.ipynb
+$env:PATH = "$(Resolve-Path .venv\Scripts);$env:PATH"
+dvc repro
+& $python -m lineguard.track
+& $python -m pytest
+docker build -t lineguard:local .
 ```
 
-The downloader checks the Figshare publisher MD5 digests and the recorded SHA-256 digests for the two Kaggle archives. It preserves existing raw files and reports any mismatch. The original archives live under `data/raw/<dataset ID>/`. The inspection reads CSVs in chunks, enumerates Excel sheets and reports column types and missing counts. Use an optional directory argument to inspect one dataset.
+### Launch the demo
 
-## Data and conventions
+Once models and the image are available, start the services and run the verification script.
 
-[Dataset registry](data/metadata/dataset_registry.csv) · [Figshare source record](data/metadata/LG-D01.figshare.json) · [Zenodo source record](data/metadata/LG-D03.zenodo.json) · [Initial inspection](reports/initial_inspection.txt)
+```powershell
+docker compose --profile monitoring up -d --no-build --wait
+.\.venv\Scripts\python.exe scripts/verify_demo.py
+```
 
-Use snake_case for Python names and archive the publisher's original filenames and column headers. Store mappings and provenance in `data/metadata/`, reproducible utilities in `scripts/`, and exploratory work in `notebooks/`. Keep raw archives, local credentials and virtual environments outside version control. Review physical units, sampling gaps and fault-label provenance before choosing model targets.
+[Dashboard](http://127.0.0.1:8501) · [Interactive API](http://127.0.0.1:8765/docs) · [Prometheus](http://127.0.0.1:9090) · [Grafana](http://127.0.0.1:3000)
+
+1. **Boiler operations** shows recorded temperatures alongside one-minute forecasts. Move the replay slider or select a missing, frozen, or biased sensor scenario.
+2. **Incident review** groups consecutive alerts and displays the leading sensor deviations, associated subsystem, and suggested checks.
+3. **Fuel economics** lets you change steam demand, efficiency, fuel prices, and carbon limits. It includes steam property calculations, a process model, and constrained cost optimization.
+4. **Fault simulation** covers shipboard faults, LBNL boiler fault severity, and defensive control-loop monitoring on benchmark telemetry.
+5. **Model performance** shows held-out forecast, anomaly, and neural network results.
+
+To run the API and dashboard without Docker, run the following in separate PowerShell terminals from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn lineguard.service:app --port 8765
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+```
+
+The monitoring profile starts the MQTT subscriber. Publish historical readings with `python -m lineguard.stream publish --count 120` from the project environment and inspect `docker compose logs consumer`. Use `docker compose --profile monitoring down` to stop the stack. The [TimescaleDB export](lineguard/storage.py) and [Kubernetes manifests](infrastructure/k8s/lineguard.yaml) are available for deployment work.
+
+## Data and evaluation
+
+| Source | Use | Recorded result |
+| --- | --- | --- |
+| LG-D01 · Measured coal-fired boiler | Forecasting, anomaly detection, and incident correlation | Ridge reached **0.135 °C** mean absolute error at 60 seconds, versus **0.522 °C** for persistence. PCA detected **94.8%** of injected sensor-offset samples and flagged **3.54%** of unmodified samples. |
+| LG-D02 · Power-plant records | CoolProp thermodynamics and empirical models for efficiency and coal flow | CoolProp was checked against recorded inlet enthalpy. Efficiency and coal-flow models had slightly negative held-out R². |
+| LG-D03 · Shipboard simulation | Scaling, multi-fault classification, and degradation modelling | The scaling model reached **0.727 macro-F1** on 24 independent test runs, versus **0.405** for the majority baseline. |
+| LG-D04 · LBNL boiler simulation | Fault severity across 17 scenarios | The severity benchmark reports **0.846 macro-F1**. Its split is chronological within each scenario. |
+| LG-D06 · SLIDe benchmark | Defensive steam-line control-loop monitoring | Evaluation uses clean held-out telemetry and synthetic measurement disturbances. |
+
+The measured boiler record contains 86,400 timestamps from March–April 2022 and 30 sensor tags. The pipeline verifies input checksums, validates schema and cadence, and writes Parquet while preserving missing values in the processed source table. Modelling windows stay within the chronological 70/15/15 split. DVC tracks training dependencies and MLflow records benchmark results and model promotion gates.
+
+## Interpretation
+
+- The field data cover five days from one boiler. Sensor deviations identify what to investigate. The dataset has no confirmed fault labels, so measured plant fault recall remains unknown.
+- Simulated fault scores apply to their benchmark equipment and evaluation splits. The process model and optimizer provide planning estimates under documented assumptions.
+- The downloader covers the datasets used by the project. Access to LG-D07 requires an IEEE DataPort login. See the registry for provenance and reuse terms.
+
+[Dataset registry](data/metadata/dataset_registry.csv) · [Sensor dictionary](data/metadata/sensor_dictionary.csv) · [Exploration notebooks](notebooks) · [Benchmark reports](reports) · [Demo verification](reports/demo_verification.json) · [Presentation](docs/demo.html)

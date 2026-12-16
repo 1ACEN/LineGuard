@@ -1,0 +1,135 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lineguard
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lineguard-config
+  namespace: lineguard
+data:
+  LINEGUARD_API: http://lineguard-api:8765
+  MQTT_HOST: lineguard-mqtt
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lineguard-api
+  namespace: lineguard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lineguard-api
+  template:
+    metadata:
+      labels:
+        app: lineguard-api
+    spec:
+      containers:
+        - name: api
+          image: lineguard:local
+          ports:
+            - containerPort: 8765
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8765
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8765
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lineguard-api
+  namespace: lineguard
+spec:
+  selector:
+    app: lineguard-api
+  ports:
+    - port: 8765
+      targetPort: 8765
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lineguard-dashboard
+  namespace: lineguard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lineguard-dashboard
+  template:
+    metadata:
+      labels:
+        app: lineguard-dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: lineguard:local
+          command: ["python", "-m", "streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.headless=true"]
+          envFrom:
+            - configMapRef:
+                name: lineguard-config
+          ports:
+            - containerPort: 8501
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lineguard-dashboard
+  namespace: lineguard
+spec:
+  selector:
+    app: lineguard-dashboard
+  ports:
+    - port: 8501
+      targetPort: 8501
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lineguard-mqtt
+  namespace: lineguard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lineguard-mqtt
+  template:
+    metadata:
+      labels:
+        app: lineguard-mqtt
+    spec:
+      containers:
+        - name: mqtt
+          image: eclipse-mosquitto:2
+          ports:
+            - containerPort: 1883
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lineguard-mqtt
+  namespace: lineguard
+spec:
+  selector:
+    app: lineguard-mqtt
+  ports:
+    - port: 1883
+      targetPort: 1883

@@ -1,0 +1,200 @@
+{
+  "health": {
+    "status": "ready",
+    "version": "a4a0dea982d38afe"
+  },
+  "forecast": {
+    "temperature_c": 539.3477043969827,
+    "horizon_s": 60,
+    "model": "ridge",
+    "validation_interval90_c": [
+      539.087886270398,
+      539.6075225235675
+    ]
+  },
+  "warm_http_forecast_p95_ms": 13.263585045933723,
+  "anomaly": {
+    "status": "within reference",
+    "score": 0.07911925909986042,
+    "threshold": 0.3401348104877196,
+    "evidence": [
+      {
+        "tag": "TE_8304.AV_0#",
+        "share": 0.3562950765114601
+      },
+      {
+        "tag": "FT_8302.AV_0#",
+        "share": 0.11528173749017684
+      },
+      {
+        "tag": "FT_8306B.AV_0#",
+        "share": 0.11512192863562087
+      }
+    ],
+    "action": "Continue monitoring.",
+    "affected_subsystem": "air_combustion",
+    "subsystem_label": "Air preheater & combustion air fans",
+    "subsystem_share": 0.5867,
+    "uncertainty": 0.7653,
+    "probable_cause": "Abnormal primary/secondary combustion airflow or air-preheater heat exchange shift.",
+    "recommendation": "Validate airflow transmitters (FT_8301/FT_8302/FT_8306), damper positions, and air preheater differential temperatures."
+  },
+  "incidents_in_test_period": 247,
+  "sample_incident_correlation": "induced_draft",
+  "subsystems_checked": 6,
+  "scenarios": {
+    "missing": {
+      "scenario": "missing",
+      "status": "missing",
+      "mean_shift_sd": null,
+      "guidance_available": false
+    },
+    "frozen": {
+      "scenario": "frozen",
+      "status": "frozen",
+      "mean_shift_sd": 0.309105524364328,
+      "guidance_available": false
+    },
+    "bias": {
+      "scenario": "bias",
+      "status": "distribution shift",
+      "mean_shift_sd": 2.773462001763246,
+      "guidance_available": false
+    }
+  },
+  "drift_bias": {
+    "scenario": "bias",
+    "engine": "scipy-ks-wasserstein",
+    "columns_checked": 30,
+    "drifted_columns_count": 1,
+    "drift_share": 0.0333,
+    "dataset_drift_detected": false,
+    "drifted_tags": [
+      "TE_8332A.AV_0#"
+    ],
+    "max_wasserstein_sd": 19.9393
+  },
+  "annual_scenario": {
+    "basis": "Illustrative constant steam duty; assumed efficiencies",
+    "thermal_output_mj_h": 24500,
+    "current_fuel_kg_h": 1256.4102564102564,
+    "alternative_fuel_kg_h": 1152.9411764705883,
+    "current_cost_inr_h": 10051.28205128205,
+    "fuel_saved_kg_year": 827752.6395173445,
+    "gross_savings_inr_year": 6622021.116138756,
+    "avoided_co2_kg_year": null
+  },
+  "efficiency": {
+    "efficiency_fraction": 0.7800001591837059,
+    "enthalpy_rise_kj_kg": 2450.0
+  },
+  "coolprop_efficiency": {
+    "efficiency_fraction": 0.7870705414024606,
+    "enthalpy_rise_kj_kg": 2715.3933678384888,
+    "thermodynamics": {
+      "steam_enthalpy_kj_kg": 3483.149434193736,
+      "steam_entropy_kj_kg_k": 6.7622774073473755,
+      "feedwater_enthalpy_kj_kg": 767.7560663552473,
+      "enthalpy_rise_kj_kg": 2715.3933678384888,
+      "saturation_temp_c": 306.4808982997032,
+      "superheat_c": 233.5191017002968
+    },
+    "excess_air_pct": 20.0,
+    "dry_flue_loss_pct": 4.047567567567568
+  },
+  "plant_optimization": {
+    "feasible": true,
+    "solver": "pyomo-highs",
+    "total_operating_cost_inr_h": 16386.858974358973,
+    "cost_breakdown_inr_h": {
+      "fuel": 10051.28205128205,
+      "electricity": 1440.0,
+      "water": 22.5,
+      "carbon": 4523.076923076923,
+      "maintenance": 350.0
+    },
+    "emissions_kg_h": 3015.3846153846152,
+    "fuel_allocation": [
+      {
+        "fuel": "Coal",
+        "kg_h": 1256.4102564102564
+      },
+      {
+        "fuel": "Biomass",
+        "kg_h": 0.0
+      }
+    ]
+  },
+  "simulated_fault": {
+    "benchmark": "LG-D03 simulation",
+    "label": "fault_boiler_scaling",
+    "model_probability": 0.0
+  },
+  "simulated_multifault": {
+    "benchmark": "LG-D03 multi-fault simulation",
+    "top_faults": [
+      {
+        "fault": "fault_pipe_corrosion",
+        "probability": 0.1016
+      },
+      {
+        "fault": "fault_pipe_blockage",
+        "probability": 0.0552
+      },
+      {
+        "fault": "fault_temperature_sensor_error",
+        "probability": 0.0321
+      },
+      {
+        "fault": "fault_boiler_drum_fault",
+        "probability": 0.0315
+      },
+      {
+        "fault": "fault_electrical_failure",
+        "probability": 0.0162
+      }
+    ],
+    "predicted_degradation_index": 0.0001,
+    "mean_binary_entropy": 0.0541
+  },
+  "simulated_severity": {
+    "benchmark": "LG-D04 LBNL simulation",
+    "predicted_fault_family": "boiler_fouling",
+    "confidence": 0.9815,
+    "estimated_severity": 0.35
+  },
+  "simulated_security_attack": {
+    "benchmark": "LG-D06 SLIDe OT security",
+    "cyber_or_loop_alert": 1,
+    "status": "intrusion_or_loop_fault",
+    "max_threshold_ratio": 17.1721,
+    "suspected_loop": "loop_4_2",
+    "loop_isolation_shares": {
+      "loop_3_1": 0.0218,
+      "loop_3_2": 0.0058,
+      "loop_4_1": 0.0163,
+      "loop_4_2": 0.9561
+    },
+    "action": "Verify controller integrity, setpoint authority, and actuator tracking on loop_4_2."
+  },
+  "twin_simulation": {
+    "predicted_boiler_efficiency_pct": 93.674,
+    "predicted_coal_flow_tph": 167.233,
+    "steam_enthalpy_kj_kg": 3503.79,
+    "enthalpy_rise_kj_kg": 2486.56,
+    "superheat_c": 229.01
+  },
+  "promotion_gates": {
+    "all_passed": true,
+    "gates": {
+      "forecast_beats_persistence": true,
+      "pca_injected_recall_above_90": true,
+      "unmodified_alarm_below_5pct": true,
+      "fault_beats_majority": true,
+      "severity_macro_f1_above_70": true,
+      "security_cyber_tdr_above_90": true,
+      "security_clean_far_below_5pct": true,
+      "twin_efficiency_mae_below_0_5pct": true
+    }
+  }
+}

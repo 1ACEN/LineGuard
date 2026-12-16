@@ -1,0 +1,31 @@
+tag,description,unit,source
+PT_8313A.AV_0#,Upper furnace pressure A,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PT_8313B.AV_0#,Upper furnace pressure B,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PT_8313C.AV_0#,Upper furnace pressure C,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PT_8313D.AV_0#,Upper furnace pressure D,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PT_8313E.AV_0#,Upper furnace pressure E,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PT_8313F.AV_0#,Upper furnace pressure F,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PTCA_8322A.AV_0#,Left drum pressure,unverified,https://doi.org/10.1038/s41597-025-05096-4
+PTCA_8324.AV_0#,Vessel outlet steam pressure,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TE_8319A.AV_0#,Economizer gas outlet temperature left,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TE_8319B.AV_0#,Economizer gas outlet temperature right,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TE_8313B.AV_0#,Upper furnace temperature right,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TE_8303.AV_0#,Primary air preheater outlet temperature,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TE_8304.AV_0#,Secondary air preheater outlet temperature,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TV_8329ZC.AV_0#,Primary desuperheater valve signal,unverified,https://doi.org/10.1038/s41597-025-05096-4
+FT_8301.AV_0#,Primary fan discharge flow,unverified,https://doi.org/10.1038/s41597-025-05096-4
+FT_8302.AV_0#,Secondary fan discharge flow,unverified,https://doi.org/10.1038/s41597-025-05096-4
+FT_8306A.AV_0#,Return chamber airflow left,unverified,https://doi.org/10.1038/s41597-025-05096-4
+AIR_8301A.AV_0#,Economizer inlet oxygen left,unverified,https://doi.org/10.1038/s41597-025-05096-4
+FT_8306B.AV_0#,Return chamber airflow right,unverified,https://doi.org/10.1038/s41597-025-05096-4
+AIR_8301B.AV_0#,Economizer inlet oxygen right,unverified,https://doi.org/10.1038/s41597-025-05096-4
+YFJ3_AI.AV_0#,Induced draft motor current,unverified,https://doi.org/10.1038/s41597-025-05096-4
+YFJ3_ZD1.AV_0#,Induced draft bearing vibration A,unverified,https://doi.org/10.1038/s41597-025-05096-4
+YFJ3_ZD2.AV_0#,Induced draft bearing vibration B,unverified,https://doi.org/10.1038/s41597-025-05096-4
+SXLTCYZ.AV_0#,Hearth pressure differential left (tentative),unverified,https://doi.org/10.1038/s41597-025-05096-4
+SXLTCYY.AV_0#,Hearth pressure differential right (tentative),unverified,https://doi.org/10.1038/s41597-025-05096-4
+ZCLCCY.AV_0#,Layer pressure differential left,unverified,https://doi.org/10.1038/s41597-025-05096-4
+YCLCCY.AV_0#,Layer pressure differential right,unverified,https://doi.org/10.1038/s41597-025-05096-4
+YJJWSLL.AV_0#,Desuperheating water flow,unverified,https://doi.org/10.1038/s41597-025-05096-4
+ZZQBCHLL.AV_0#,Compensated steam flow,unverified,https://doi.org/10.1038/s41597-025-05096-4
+TE_8332A.AV_0#,Boiler outlet steam temperature,degC,https://doi.org/10.1038/s41597-025-05096-4

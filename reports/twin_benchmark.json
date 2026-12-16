@@ -1,0 +1,26 @@
+{
+  "source": "LG-D02 power-plant boiler & steam turbine (70/15/15 chronological split)",
+  "train_rows": 35063,
+  "test_rows": 7514,
+  "efficiency_test_mae_pct": 0.04114178565016123,
+  "efficiency_test_r2": -0.004690066469769105,
+  "coal_flow_test_mae_tph": 1.2304220470660023,
+  "coal_flow_test_r2": -0.0046204274093832876,
+  "coolprop_verification": {
+    "samples_checked": 151,
+    "mean_coolprop_ms_enthalpy_kj_kg": 3504.130232616289,
+    "mean_recorded_ms_enthalpy_kj_kg": 3503.812346119141,
+    "enthalpy_mae_kj_kg": 2.314558796345448,
+    "mean_direct_efficiency_pct_approx_lhv": 73.8033253643997,
+    "mean_recorded_boiler_eff_pct": 93.67589887191016
+  },
+  "default_inputs": {
+    "Main steam flow (t/h)": 830.1317813179394,
+    "Main steam temperature (boiler side) (\u2103)": 567.2042397461116,
+    "Main steam pressure (boiler side) (Mpa)": 14.271980824050635,
+    "Feedwater temperature (\u2103)": 235.25103582408104,
+    "Flue gas temperature (\u2103)": 122.96095154556802,
+    "Boiler oxygen level (%)": 4.732442904830787,
+    "HHV (Kcal/Kg)": 4253.612466400629
+  }
+}

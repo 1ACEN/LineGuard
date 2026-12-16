@@ -1,0 +1,11 @@
+**
+!requirements-runtime.txt
+!lineguard/
+!lineguard/*.py
+!dashboard/
+!dashboard/*.py
+!configs/
+!configs/*.yaml
+!.streamlit/
+!.streamlit/config.toml
+!Dockerfile

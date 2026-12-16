@@ -44,3 +44,17 @@ if __name__ == "__main__":
     with (META / "kaggle_files.csv").open(encoding="utf-8-sig", newline="") as manifest:
         for row in csv.DictReader(manifest):
             restore(row["dataset"], "download.zip", row["url"], row["sha256"], "sha256")
+
+    record = json.loads((META / "LG-D03.zenodo.json").read_text("utf-8"))
+    for file in record["files"]:
+        algorithm, digest = file["checksum"].split(":")
+        restore("LG-D03", file["key"], file["links"]["self"], digest, algorithm)
+
+    restore("LG-D04", "lbnl.zip",
+            "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/"
+            "LBNL_FDD_Data_Sets_Boiler_Plant_all_3.zip",
+            "b91161cba8d69ac07c9c19c673dedd465f24c38a5ce7c6e4d5437b7124c35736", "sha256")
+
+    restore("LG-D06", "example_data.csv",
+            "https://raw.githubusercontent.com/asztyber/DXC25_SLIDe/main/data/training_data/example_data.csv",
+            "b132aa56c6894fc7ee8f40e7cceafaf77bb58f10bd6452d5548e8bab4a4d9240", "sha256")

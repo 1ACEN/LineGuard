@@ -1,12 +1,12 @@
 dataset_id,name,priority,application,status,source,license,raw_bytes,observations,variables,units,missing_values,fault_labels,sampling_interval
-LG-D01,Real industrial boiler,P0,Forecasting and anomaly exploration,Verified archives,https://doi.org/10.6084/m9.figshare.28868849.v1,CC0,11034097,86400 per version,30 sensors and date,Tag mapping pending,30 in uncompleted and 0 in completed,None identified,5 s
+LG-D01,Real industrial boiler,P0,Forecasting and anomaly exploration,Verified archives,https://doi.org/10.6084/m9.figshare.28868849.v1,CC0,11034097,86400 per version,30 sensors and date,See sensor_dictionary.csv; outlet temperature in degC,30 in uncompleted and 0 in completed,None identified,5 s
 LG-D02,Steam turbine and boiler,P0,Energy analysis,Downloaded,https://www.kaggle.com/datasets/pavanjitsubash/power-plant-data-steam-turbine-and-boiler-metrics,CC0-1.0,24049328,50091,55 columns,See column headers,0,Unverified,10 min
-LG-D03,Shipboard steam plant,P0,Fault diagnosis,Verified record with downloadable files,https://zenodo.org/records/23892913,CC BY 4.0,,480000 across 60 simulated runs,13 feature columns,See publisher README,Unverified,30 simulated modes,0.5 s simulation step
-LG-D04,LBNL simulated boiler plant,P1,Fault severity,Source verified and download form present,https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/,Unverified,,,22 data points,See inventory,Unverified,5 simulated faults and fault-free case,1 min
+LG-D03,Shipboard steam plant,P0,Fault diagnosis,Downloaded and checksums verified; development and independent test campaign,https://zenodo.org/records/23892913,CC BY 4.0,61908623,480000 across 60 simulated runs,13 feature columns,See publisher README,Unverified,30 simulated modes,0.5 s simulation step
+LG-D04,LBNL simulated boiler plant,P1,Fault severity,Downloaded and all scenario CSVs profiled,https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/,CC BY 4.0,318203195,8934180,22 signals plus Datetime,See inventory,0,Filename identifies fault and severity; one reference,1 min
 LG-D05,Coal-fired thermal performance,P1,Efficiency modeling,Downloaded,https://www.kaggle.com/datasets/ainalirham/coal-fired-power-plant-thermal-performance-dataset,Other (Kaggle) - terms require review,233396,93 worksheet rows,56 columns,See workbook headers,110 blank cells,Unverified,Daily where dated
-LG-D06,SLIDe benchmark,P2,OT security,Candidate,https://tulaut.github.io/ds_slide,,,,,,,,
-LG-D07,Simulated boiler faults,P1,Fault diagnosis,Candidate,https://ieee-dataport.org/open-access/simulated-boiler-data-fault-detection-and-classification,,,,,,,,
-LG-D08,Engineering simulator,P0,Optimization,Planned internal source,,,,,,,,,
-LG-D09,Economic data,P0,Business intelligence,Inputs pending,,,,,,,,,
-LG-D10,Emission factors,P1,Sustainability,Inputs pending,,,,,,,,,
-LG-D11,Generated telemetry,P0,AIOps,Planned internal source,,,,,,,,,
+LG-D06,SLIDe benchmark,P2,OT security,Downloaded normal steam-line baseline and profiled,https://tulaut.github.io/ds_slide,Public competition repo (DXC25_SLIDe),25869878,86400,19 process/control signals plus t,See SLIDe specification (degC; kg/s; %),0,Fault-free and attack-free baseline; cyber-attack injection evaluation,1 s
+LG-D07,Simulated boiler faults,P1,Fault diagnosis,Blocked: IEEE DataPort SAML login required for file download,https://ieee-dataport.org/open-access/simulated-boiler-data-fault-detection-and-classification,,,27281 simulations per publisher,,,,,
+LG-D08,Engineering simulator,P0,Optimization,Constant-duty scenario implemented,,,,,,,,,
+LG-D09,Economic data,P0,Business intelligence,User-adjustable scenario assumptions,,,,,,,,,
+LG-D10,Emission factors,P1,Sustainability,User-supplied emission factor; plant factor pending,,,,,,,,,
+LG-D11,Generated telemetry,P0,AIOps,Historical replay and injected sensor scenarios,,,,,,,,,

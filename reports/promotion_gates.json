@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "gates": {
+    "forecast_beats_persistence": true,
+    "pca_injected_recall_above_90": true,
+    "unmodified_alarm_below_5pct": true,
+    "fault_beats_majority": true,
+    "severity_macro_f1_above_70": true,
+    "security_cyber_tdr_above_90": true,
+    "security_clean_far_below_5pct": true,
+    "twin_efficiency_mae_below_0_5pct": true
+  }
+}

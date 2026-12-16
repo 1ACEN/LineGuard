@@ -1,0 +1,182 @@
+schema: '2.0'
+stages:
+  boiler:
+    cmd: python -m lineguard.train
+    deps:
+    - path: configs/equipment_graph.yaml
+      hash: md5
+      md5: c51bce5bdcb4017aff4514877a577933
+      size: 2806
+    - path: data/metadata/LG-D01.figshare.json
+      hash: md5
+      md5: f3d8bc6cffda5487ae25a9ccb4be6ae1
+      size: 6117
+    - path: data/metadata/sensor_dictionary.csv
+      hash: md5
+      md5: 93fb9d21f1ab8e4502840714d27ddb8f
+      size: 3054
+    - path: data/raw/LG-D01/xinan_uncompleted_data.csv.zip
+      hash: md5
+      md5: 98f4ef127b2d2aa181e115deb96a8073
+      size: 5516334
+    - path: lineguard/data.py
+      hash: md5
+      md5: be319a3ec2f13860df3f6899e8c555d6
+      size: 6690
+    - path: lineguard/diagnostics.py
+      hash: md5
+      md5: 94e926369124ef037136a63510e75c40
+      size: 3669
+    - path: lineguard/forecast.py
+      hash: md5
+      md5: fca6f44869ba8342a444e7c8d2514abb
+      size: 1916
+    - path: lineguard/monitor.py
+      hash: md5
+      md5: 3826c66b88933a47f6af084ec264fd44
+      size: 4183
+    - path: lineguard/train.py
+      hash: md5
+      md5: 613c5bde5d073fdf993dd31ed129830a
+      size: 4523
+    outs:
+    - path: data/features/temperature.parquet
+      hash: md5
+      md5: a1de94f8a5e5e0a06b868257f6d6f248
+      size: 7214287
+    - path: data/processed/boiler.parquet
+      hash: md5
+      md5: 9cc9b9c5d3afa35398f79a6613eac4fd
+      size: 4759803
+    - path: reports/benchmark.json
+      hash: md5
+      md5: bdfb1819079d388d7e40c8efbf732f06
+      size: 3991
+  deep:
+    cmd: python -m lineguard.deep
+    deps:
+    - path: configs/equipment_graph.yaml
+      hash: md5
+      md5: c51bce5bdcb4017aff4514877a577933
+      size: 2806
+    - path: data/processed/boiler.parquet
+      hash: md5
+      md5: 9cc9b9c5d3afa35398f79a6613eac4fd
+      size: 4759803
+    - path: lineguard/data.py
+      hash: md5
+      md5: be319a3ec2f13860df3f6899e8c555d6
+      size: 6690
+    - path: lineguard/deep.py
+      hash: md5
+      md5: dea4dcd108dbf094160c5dfbb64acbda
+      size: 7344
+    - path: lineguard/diagnostics.py
+      hash: md5
+      md5: 94e926369124ef037136a63510e75c40
+      size: 3669
+    outs:
+    - path: reports/deep_benchmark.json
+      hash: md5
+      md5: 2f79057d18b5d611060add64f6130b48
+      size: 1313
+  fault:
+    cmd: python -m lineguard.fault
+    deps:
+    - path: data/raw/LG-D03/marine_steam_plant_dataset.csv.gz
+      hash: md5
+      md5: 5d5777e4da8f272add3b69f2b50e1b19
+      size: 18322210
+    - path: data/raw/LG-D03/marine_steam_plant_dataset.npz
+      hash: md5
+      md5: e1e87d46c92e6a35c0d6ddc88d19030c
+      size: 21654151
+    - path: data/raw/LG-D03/test_campaign_24_runs.npz
+      hash: md5
+      md5: c6c2a8775396762e09352b5bf1e242be
+      size: 21923048
+    - path: lineguard/fault.py
+      hash: md5
+      md5: ac00d02378bfd9c9eaa6a2a56b36f6bf
+      size: 7789
+    outs:
+    - path: artifacts/fault.joblib
+      hash: md5
+      md5: cc412f9ef6df022de23be67626f3dec9
+      size: 1762667
+    - path: artifacts/multifault.joblib
+      hash: md5
+      md5: 94696563b31d4fc2c5512bf56104e220
+      size: 42134131
+    - path: reports/fault_benchmark.json
+      hash: md5
+      md5: 03f4400504d7c05a6d149f75faa1d11f
+      size: 2012
+    - path: reports/multifault_benchmark.json
+      hash: md5
+      md5: 0ebd269a8ae077467278bd6b0514dc52
+      size: 1886
+  severity:
+    cmd: python -m lineguard.severity
+    deps:
+    - path: data/raw/LG-D04/lbnl.zip
+      hash: md5
+      md5: 87293ff9735223dac82ff20ebf5d4e55
+      size: 318203195
+    - path: lineguard/severity.py
+      hash: md5
+      md5: 95009d366908908e1907983c9aa9bb2e
+      size: 4841
+    outs:
+    - path: artifacts/severity.joblib
+      hash: md5
+      md5: 15432f9cd1d2dae929b2925cda9d3231
+      size: 8648979
+    - path: reports/severity_benchmark.json
+      hash: md5
+      md5: df84aadaf89b74d5102a9b16d2bb7b83
+      size: 1546
+  security:
+    cmd: python -m lineguard.security
+    deps:
+    - path: data/raw/LG-D06/example_data.csv
+      hash: md5
+      md5: 9529b4b2f0520713f7225f6590761627
+      size: 25869878
+    - path: lineguard/security.py
+      hash: md5
+      md5: 50ea650bf9790204c65ecec7bcbbdd18
+      size: 6141
+    outs:
+    - path: artifacts/security.json
+      hash: md5
+      md5: 1bd872f6d299ed559670d0f1ac609730
+      size: 1394
+    - path: reports/security_benchmark.json
+      hash: md5
+      md5: 092105493f4144f6b03184e3e2f23522
+      size: 876
+  twin:
+    cmd: python -m lineguard.twin
+    deps:
+    - path: data/raw/LG-D02/download.zip
+      hash: md5
+      md5: 1ba9f8c416306d78e82a549e99473d67
+      size: 24049328
+    - path: lineguard/physics.py
+      hash: md5
+      md5: dba8e612a9b80b6a06e93616b6569863
+      size: 2321
+    - path: lineguard/twin.py
+      hash: md5
+      md5: ee46672da58d01d54ef72aac060e61f3
+      size: 5982
+    outs:
+    - path: artifacts/twin.joblib
+      hash: md5
+      md5: f3bbbd323f69d6a31794d4de6197eb7d
+      size: 8271716
+    - path: reports/twin_benchmark.json
+      hash: md5
+      md5: 5a55e60704242e050068f2b46bb8bffc
+      size: 1109

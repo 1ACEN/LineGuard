@@ -1,0 +1,67 @@
+{
+  "source": "LG-D03 simulated shipboard plant",
+  "label": "fault_boiler_scaling",
+  "features": [
+    "temperature",
+    "pressure",
+    "rpm",
+    "water_level",
+    "fuel_power",
+    "torque",
+    "delta_temp",
+    "moving_avg_temp",
+    "rolling_std_pressure",
+    "hours_since_service",
+    "thermal_load_since_service",
+    "revolutions_since_service",
+    "health_index"
+  ],
+  "selected": "Random Forest",
+  "models": {
+    "Random Forest": {
+      "validation_macro_f1": 0.78834096425896
+    },
+    "XGBoost": {
+      "validation_macro_f1": 0.734495451866488
+    },
+    "1D CNN": {
+      "validation_macro_f1": 0.7781663750271416,
+      "test_macro_f1": 0.6813886314593212
+    }
+  },
+  "test_runs": 24,
+  "test_rows": 19200,
+  "test_macro_f1": 0.727015818309766,
+  "test_balanced_accuracy": 0.7163813332565006,
+  "majority_test_macro_f1": 0.4045957763512885,
+  "example": {
+    "temperature": 12.189477920532227,
+    "pressure": 1.0,
+    "rpm": 0.0,
+    "water_level": 18.526832580566406,
+    "fuel_power": 14002.984375,
+    "torque": 0.0,
+    "delta_temp": 0.0,
+    "moving_avg_temp": 12.189477920532227,
+    "rolling_std_pressure": 0.0,
+    "hours_since_service": 0.00013888889225199819,
+    "thermal_load_since_service": 0.007001492194831371,
+    "revolutions_since_service": 0.0,
+    "health_index": 0.00021562623442150652
+  },
+  "mean_absolute_shap_first_128": {
+    "temperature": 0.05746857757224029,
+    "pressure": 0.035821317665196126,
+    "rpm": 0.013926332114592857,
+    "water_level": 0.09865180135543924,
+    "fuel_power": 0.013831750159551324,
+    "torque": 0.005817925862817207,
+    "delta_temp": 0.017340405467827735,
+    "moving_avg_temp": 0.05185396198360828,
+    "rolling_std_pressure": 0.010429073306166993,
+    "hours_since_service": 0.008583911014171287,
+    "thermal_load_since_service": 0.019135634216104307,
+    "revolutions_since_service": 0.012516712430967828,
+    "health_index": 0.009425284821382822
+  }
+}

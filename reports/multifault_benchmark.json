@@ -1,0 +1,43 @@
+{
+  "source": "LG-D03 simulated shipboard plant (all 30 fault modes, 24 independent test runs)",
+  "fault_modes_count": 30,
+  "mean_fault_f1": 0.3741623774700446,
+  "micro_f1": 0.6166514515245572,
+  "per_fault_f1": {
+    "fault_boiler_scaling": 0.6004967344310551,
+    "fault_boiler_burner_malfunction": 0.0,
+    "fault_boiler_leakage": 0.4669651975803284,
+    "fault_boiler_drum_fault": 0.5373355019961555,
+    "fault_ignition_failure": 0.8808394160583941,
+    "fault_fuel_system_error": 0.49806612601372424,
+    "fault_boiler_overheat": 0.5873395692843159,
+    "fault_safety_valve_malfunction": 0.08888888888888889,
+    "fault_motor_wear": 0.47601659751037345,
+    "fault_motor_bearing_failure": 0.40482622006122815,
+    "fault_motor_lubrication_needed": 0.3880053417506374,
+    "fault_lubricant_degradation": 0.0014587892049598833,
+    "fault_oil_leak": 0.3168338661669055,
+    "fault_steam_turbine_misalignment": 0.0,
+    "fault_motor_overload": 0.8909152313407632,
+    "fault_pipe_corrosion": 0.0,
+    "fault_pipe_erosion": 0.3597560975609756,
+    "fault_exhaust_system_fault": 0.691511062294053,
+    "fault_valve_sticking": 0.32106735528297825,
+    "fault_pipe_blockage": 0.796095296607277,
+    "fault_pressure_regulator_fault": 0.9043739279588336,
+    "fault_water_pump_failure": 0.0,
+    "fault_water_filter_clog": 0.0,
+    "fault_water_sensor_failure": 0.0,
+    "fault_fan_failure": 0.43339180683108036,
+    "fault_cooling_system_failure": 0.45299230692376863,
+    "fault_control_unit_error": 0.7057550620845999,
+    "fault_electrical_failure": 0.0,
+    "fault_temperature_sensor_error": 0.4219409282700422,
+    "fault_vibration_sensor_error": 0.0
+  },
+  "degradation_rul_proxy": {
+    "target": "latent_degradation_index (proxy for remaining service margin)",
+    "test_mae": 0.12354259754413706,
+    "test_r2": 0.64246455088635
+  }
+}

@@ -1,0 +1,72 @@
+subsystems:
+  upper_furnace:
+    label: Upper furnace & combustion bed
+    tags:
+      - PT_8313A.AV_0#
+      - PT_8313B.AV_0#
+      - PT_8313C.AV_0#
+      - PT_8313D.AV_0#
+      - PT_8313E.AV_0#
+      - PT_8313F.AV_0#
+      - TE_8313B.AV_0#
+      - SXLTCYZ.AV_0#
+      - SXLTCYY.AV_0#
+      - ZCLCCY.AV_0#
+      - YCLCCY.AV_0#
+    probable_cause: Bed differential pressure or upper furnace draft excursion.
+    recommendation: Inspect furnace draft balance, bed fluidization pressure taps, and fuel feed uniformity using approved operating procedures.
+    neighbors: [air_combustion, economizer_flue, steam_outlet]
+
+  air_combustion:
+    label: Air preheater & combustion air fans
+    tags:
+      - TE_8303.AV_0#
+      - TE_8304.AV_0#
+      - FT_8301.AV_0#
+      - FT_8302.AV_0#
+      - FT_8306A.AV_0#
+      - FT_8306B.AV_0#
+    probable_cause: Abnormal primary/secondary combustion airflow or air-preheater heat exchange shift.
+    recommendation: Validate airflow transmitters (FT_8301/FT_8302/FT_8306), damper positions, and air preheater differential temperatures.
+    neighbors: [upper_furnace, economizer_flue]
+
+  economizer_flue:
+    label: Economizer & flue gas O2 path
+    tags:
+      - TE_8319A.AV_0#
+      - TE_8319B.AV_0#
+      - AIR_8301A.AV_0#
+      - AIR_8301B.AV_0#
+    probable_cause: Left/right flue gas O2 imbalance, excess-air drift, or economizer fouling.
+    recommendation: Cross-check left/right O2 analyzers (AIR_8301A/B), inspect air-to-fuel trim, and review economizer gas-side fouling indicators.
+    neighbors: [upper_furnace, air_combustion, induced_draft]
+
+  steam_outlet:
+    label: Steam drum & boiler outlet header
+    tags:
+      - PTCA_8322A.AV_0#
+      - PTCA_8324.AV_0#
+      - ZZQBCHLL.AV_0#
+      - TE_8332A.AV_0#
+    probable_cause: Steam pressure/load transient or drum-to-outlet thermal imbalance.
+    recommendation: Verify drum pressure regulation, steam flow transmitter health, and superheater outlet temperature control loop.
+    neighbors: [upper_furnace, desuperheater]
+
+  desuperheater:
+    label: Primary desuperheater & attemperation spray
+    tags:
+      - TV_8329ZC.AV_0#
+      - YJJWSLL.AV_0#
+    probable_cause: Attemperation spray valve saturation, hunting, or spray-water flow anomaly.
+    recommendation: Inspect desuperheater spray valve tracking (TV_8329ZC) and verify spray flow sensor (YJJWSLL) against missing/frozen values.
+    neighbors: [steam_outlet]
+
+  induced_draft:
+    label: Induced draft fan & drive train
+    tags:
+      - YFJ3_AI.AV_0#
+      - YFJ3_ZD1.AV_0#
+      - YFJ3_ZD2.AV_0#
+    probable_cause: Induced draft fan mechanical vibration or motor load anomaly.
+    recommendation: Inspect ID fan bearing vibration trends (YFJ3_ZD1/2), motor current (YFJ3_AI), and inlet guide-vane alignment.
+    neighbors: [economizer_flue]

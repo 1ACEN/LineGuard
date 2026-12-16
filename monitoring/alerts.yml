@@ -1,0 +1,9 @@
+groups:
+  - name: service
+    rules:
+      - alert: InferenceServiceDown
+        expr: up{job="lineguard"} == 0
+        for: 30s
+      - alert: HighInferenceLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(lineguard_request_seconds_bucket{route=~"/predict/.*"}[2m]))) > 1
+        for: 1m

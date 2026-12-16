@@ -1,0 +1,55 @@
+services:
+  api:
+    build: .
+    image: lineguard:local
+    restart: unless-stopped
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./reports:/app/reports:ro
+    ports: ["127.0.0.1:8765:8765"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8765/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  dashboard:
+    image: lineguard:local
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python","-m","streamlit","run","dashboard/app.py","--server.address=0.0.0.0","--server.headless=true"]
+    environment:
+      LINEGUARD_API: http://api:8765
+    ports: ["127.0.0.1:8501:8501"]
+  mqtt:
+    image: eclipse-mosquitto:2
+    profiles: [monitoring]
+    volumes: ["./monitoring/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+    ports: ["127.0.0.1:1883:1883"]
+  consumer:
+    image: lineguard:local
+    profiles: [monitoring]
+    command: ["python","-m","lineguard.stream","consume"]
+    environment:
+      MQTT_HOST: mqtt
+      LINEGUARD_API: http://api:8765
+    depends_on: [mqtt, api]
+    restart: on-failure
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro","./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.0
+    profiles: [monitoring]
+    volumes: ["./monitoring/grafana:/etc/grafana/provisioning:ro","./monitoring/boards:/var/lib/grafana/dashboards:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    profiles: [timescale]
+    environment:
+      POSTGRES_USER: lineguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lineguard}
+      POSTGRES_DB: lineguard
+    ports: ["127.0.0.1:5432:5432"]

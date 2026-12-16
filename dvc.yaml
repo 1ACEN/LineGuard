@@ -1,0 +1,68 @@
+stages:
+  boiler:
+    cmd: python -m lineguard.train
+    deps:
+      - data/raw/LG-D01/xinan_uncompleted_data.csv.zip
+      - data/metadata/LG-D01.figshare.json
+      - data/metadata/sensor_dictionary.csv
+      - configs/equipment_graph.yaml
+      - lineguard/data.py
+      - lineguard/diagnostics.py
+      - lineguard/forecast.py
+      - lineguard/monitor.py
+      - lineguard/train.py
+    outs:
+      - data/processed/boiler.parquet
+      - data/features/temperature.parquet
+    metrics:
+      - reports/benchmark.json:
+          cache: false
+  deep:
+    cmd: python -m lineguard.deep
+    deps: [data/processed/boiler.parquet, configs/equipment_graph.yaml, lineguard/data.py, lineguard/diagnostics.py, lineguard/deep.py]
+    metrics:
+      - reports/deep_benchmark.json:
+          cache: false
+  fault:
+    cmd: python -m lineguard.fault
+    deps:
+      - data/raw/LG-D03/marine_steam_plant_dataset.npz
+      - data/raw/LG-D03/test_campaign_24_runs.npz
+      - data/raw/LG-D03/marine_steam_plant_dataset.csv.gz
+      - lineguard/fault.py
+    outs:
+      - artifacts/fault.joblib
+      - artifacts/multifault.joblib
+    metrics:
+      - reports/fault_benchmark.json:
+          cache: false
+      - reports/multifault_benchmark.json:
+          cache: false
+  severity:
+    cmd: python -m lineguard.severity
+    deps:
+      - data/raw/LG-D04/lbnl.zip
+      - lineguard/severity.py
+    outs: [artifacts/severity.joblib]
+    metrics:
+      - reports/severity_benchmark.json:
+          cache: false
+  security:
+    cmd: python -m lineguard.security
+    deps:
+      - data/raw/LG-D06/example_data.csv
+      - lineguard/security.py
+    outs: [artifacts/security.json]
+    metrics:
+      - reports/security_benchmark.json:
+          cache: false
+  twin:
+    cmd: python -m lineguard.twin
+    deps:
+      - data/raw/LG-D02/download.zip
+      - lineguard/physics.py
+      - lineguard/twin.py
+    outs: [artifacts/twin.joblib]
+    metrics:
+      - reports/twin_benchmark.json:
+          cache: false
