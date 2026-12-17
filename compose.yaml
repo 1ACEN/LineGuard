@@ -6,11 +6,27 @@ services:
     volumes:
       - ./artifacts:/app/artifacts:ro
       - ./reports:/app/reports:ro
+      - ./data/raw/LG-D01:/app/data/raw/LG-D01:ro
+      - ./data/metadata:/app/data/metadata:ro
     ports: ["127.0.0.1:8765:8765"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8765/health',timeout=3)"]
       interval: 10s
       timeout: 5s
+      retries: 6
+  telemetry:
+    image: lineguard:local
+    build: .
+    profiles: [telemetry]
+    command: ["python", "-m", "uvicorn", "lineguard.telemetry:app", "--host", "0.0.0.0", "--port", "8766"]
+    volumes:
+      - ./data/raw/LG-D01:/app/data/raw/LG-D01:ro
+      - ./data/metadata:/app/data/metadata:ro
+    ports: ["127.0.0.1:8766:8766"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8766/health',timeout=5)"]
+      interval: 10s
+      timeout: 8s
       retries: 6
   dashboard:
     image: lineguard:local
