@@ -20,8 +20,10 @@ from .optimization import Allocation, PlantOptimization, allocate, optimize_plan
 from .physics import direct_efficiency, excess_air_percent, indirect_dry_flue_loss_percent, steam_properties
 from .security import assess_security
 from .twin import simulate_process_response
+from .telemetry import router as telemetry_router
 
 app = FastAPI(title="LineGuard", version="2.0")
+app.include_router(telemetry_router)
 latency = Histogram("lineguard_request_seconds", "Request duration", ["route"])
 requests = Counter("lineguard_responses", "Completed requests", ["status"])
 

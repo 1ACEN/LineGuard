@@ -59,6 +59,20 @@ To run the API and dashboard without Docker, run the following in separate Power
 
 The monitoring profile starts the MQTT subscriber. Publish historical readings with `python -m lineguard.stream publish --count 120` from the project environment and inspect `docker compose logs consumer`. Use `docker compose --profile monitoring down` to stop the stack. The [TimescaleDB export](lineguard/storage.py) and [Kubernetes manifests](infrastructure/k8s/lineguard.yaml) are available for deployment work.
 
+## Data engineering integration
+
+LineGuard exposes a read-only, versioned raw telemetry source independently of its
+trained inference models. Run `python scripts/restore_telemetry.py`, then
+`python -m uvicorn lineguard.telemetry:app --host 127.0.0.1 --port 8766` and
+`python scripts/verify_telemetry.py --full` in another terminal.
+The feed supports complete 30-sensor records, resumable paginated backfill and
+paced NDJSON historical replay with stable event IDs and explicit missing values.
+It is **historical replay, not a connection to a live industrial plant**.
+
+See the [data engineering handoff](docs/data-engineering-handoff.md) for the API
+contract, source-only Docker option, verification and downstream Kafka/PySpark/AWS
+integration boundary.
+
 ## Data and evaluation
 
 | Source | Use | Recorded result |
