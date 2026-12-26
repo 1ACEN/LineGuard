@@ -12,3 +12,19 @@ jobs:
       - run: pip install -r requirements-runtime.txt pytest httpx
       - run: python -m pytest -q
       - run: docker build -t lineguard:ci .
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: npm run build
+      - run: npm test

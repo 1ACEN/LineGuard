@@ -4,6 +4,10 @@ LineGuard is a read-only decision-support application for boiler operations. It 
 
 The dashboard uses historical coal-fired boiler telemetry for replay. Separate workspaces cover simulated equipment faults, steam-line monitoring, and adjustable thermal and fuel-cost calculations.
 
+## LineGuard website and Command Centre
+
+The frontend includes the five-scene boiler story, Command Centre, guided demo, engineering case study and interactive boiler and reactor tours. With Node.js 24 installed, run `npm ci` and `npm run dev` from `frontend/`. The bundled LG-D01 excerpt powers the recorded demo. The Command Centre can also connect to the local model and source services. [Frontend setup and verification](frontend/README.md)
+
 ## Setup and run times
 
 | Operation | Typical timing |
