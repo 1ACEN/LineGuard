@@ -1,0 +1,21 @@
+﻿{
+  "version": "lineguard-boiler-story-1",
+  "model": {
+    "creator": "Original LineGuard frontend implementation",
+    "geometry": "frontend/src/boiler.ts",
+    "environment": "frontend/src/hall.ts",
+    "rendering": "frontend/src/scene.ts",
+    "pose": { "fieldOfViewDegrees": 27, "azimuthRadians": 0.64, "elevationRadians": 0.22, "target": [0, 0.125, 0] },
+    "attachmentOrder": ["upper_furnace", "air_combustion", "economizer_flue", "steam_outlet", "desuperheater", "induced_draft"]
+  },
+  "films": [
+    { "scene": "01", "name": "opening", "durationSeconds": 14, "frames": 336 },
+    { "scene": "07", "name": "closing", "durationSeconds": 10, "frames": 240 }
+  ],
+  "filmEncoding": { "fps": 24, "size": [960, 540], "variants": ["MP4/H.264", "WebM/VP9"], "audio": false },
+  "attribution": {
+    "Space Grotesk": "Florian Karsten, SIL Open Font License 1.1, distributed through Fontsource",
+    "IBM Plex Sans and Mono": "IBM, SIL Open Font License 1.1, distributed through Fontsource",
+    "icons": "Lucide contributors, ISC license"
+  }
+}
