@@ -2,11 +2,28 @@
 
 LineGuard is a read-only decision-support application for boiler operations. It forecasts outlet steam temperature one minute ahead, shows which sensor readings contributed to an alert, and estimates the fuel, cost, and emissions impact of operating scenarios.
 
-The dashboard uses historical coal-fired boiler telemetry for replay. Separate workspaces cover simulated equipment faults, steam-line monitoring, and adjustable thermal and fuel-cost calculations.
+The dashboard replays historical coal-fired boiler telemetry. The [held-out benchmark](reports/benchmark.json) reports **0.135 °C mean absolute error** for a 60-second ridge forecast. Carrying the last measured temperature forward gave **0.522 °C** on the same test split. The full dataset covers five days of operation at one boiler.
+
+## Choose a starting point
+
+| Goal | Where to begin |
+| --- | --- |
+| Walk through the recorded incident | Open the [React and Three.js frontend](frontend/README.md) and visit `/demo`. The bundled excerpt works without the Python services. |
+| Reproduce the forecast | Follow the [training setup](#build-from-a-fresh-checkout). [DVC stages](dvc.yaml) connect the source data, training code and reports. |
+| Investigate an alert | Follow the [dashboard walkthrough](#launch-the-demo) to compare the forecast with recorded readings and inspect contributing sensors. |
+| Consume historical data | The [telemetry service](lineguard/telemetry.py) supports backfill and paced replay independently of model training. See the [data contract](docs/data-engineering-handoff.md). |
 
 ## LineGuard website and Command Centre
 
-The frontend includes the five-scene boiler story, Command Centre, guided demo, engineering case study and interactive boiler and reactor tours. With Node.js 24 installed, run `npm ci` and `npm run dev` from `frontend/`. The bundled LG-D01 excerpt powers the recorded demo. The Command Centre can also connect to the local model and source services. [Frontend setup and verification](frontend/README.md)
+With Node.js 24 installed, run the following from the repository root.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the address printed by Vite. The five-scene story starts at `/`. Use `/app/overview` for the Command Centre, `/engineering` for the case study and `/equipment` for the interactive boiler and reactor tours. The [frontend guide](frontend/README.md) also explains how to connect local services.
 
 ## Setup and run times
 
