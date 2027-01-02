@@ -15,7 +15,7 @@ from .data import OUT, REPORT, TARGET, WINDOW
 from .diagnostics import correlate_incident, subsystem_status
 from .economics import Scenario, compare
 from .forecast import predict
-from .monitor import assess
+from .monitor import assess, quality_check
 from .optimization import Allocation, PlantOptimization, allocate, optimize_plant
 from .physics import direct_efficiency, excess_air_percent, indirect_dry_flue_loss_percent, steam_properties
 from .security import assess_security
@@ -359,11 +359,7 @@ def reliability(offset: int = 0, scenario: str = "historical"):
     elif scenario != "historical":
         raise HTTPException(422, "Unknown replay scenario")
     m = bundle(active())["monitor"]
-    col = m["tags"].index(TARGET)
-    finite = np.isfinite(values).all()
-    shift = abs(float(np.mean(values)) - m["center"][col]) / m["scale"][col] if finite else None
-    status = "missing" if not finite else "frozen" if np.ptp(values) == 0 else "distribution shift" if shift > 2 else "within reference"
-    return {"scenario": scenario, "status": status, "mean_shift_sd": shift, "guidance_available": status == "within reference"}
+    return quality_check(values, m, scenario)
 
 
 @app.get("/aiops/drift")

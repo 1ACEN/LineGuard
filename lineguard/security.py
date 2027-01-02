@@ -32,6 +32,7 @@ def fit_security_monitor(train: pd.DataFrame, val: pd.DataFrame) -> dict:
         norm_err = val_err / scale
         loops[name] = {
             "target": spec["target"],
+            "training_sd": float(train[spec["target"]].std()),
             "inputs": cols,
             "coef": reg.coef_.tolist(),
             "intercept": float(reg.intercept_),
@@ -89,7 +90,7 @@ def evaluate_security(model: dict, test: pd.DataFrame) -> dict:
         loop = loop_keys[i % len(loop_keys)]
         target_col = LOOP_MODELS[loop]["target"]
         # Simulate SP/PV cyber spoofing or controller manipulation (~6 SD shift on target loop variable).
-        shift = 6.0 * max(float(test[target_col].std()), 0.5)
+        shift = 6.0 * max(model["loops"][loop]["training_sd"], 0.5)
         attacked.loc[start:start + 59, target_col] += shift
         y_true[start:start + 60] = 1
         for idx in range(start, start + 60):

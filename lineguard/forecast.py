@@ -28,24 +28,33 @@ def series_diagnostics(series: np.ndarray) -> dict:
     }
 
 
-def benchmark(splits):
-    (x, y), (vx, vy), (tx, ty) = splits
+def fit_ridge(x, y):
+    """Predict the change from the final measured temperature."""
     ridge = Ridge(alpha=1).fit(x - x[:, -1:], y - x[:, -1])
-    models = [
-        {"method": "persistence"},
-        {"method": "moving average"},
-        {"method": "ridge", "weights": ridge.coef_.tolist(), "intercept": float(ridge.intercept_)},
-    ]
+    return {"method": "ridge", "weights": ridge.coef_.tolist(), "intercept": float(ridge.intercept_)}
+
+
+def select_forecast(train, validation):
+    """Select and calibrate before computing any test-set scores."""
+    vx, vy = validation
+    models = [{"method": "persistence"}, {"method": "moving average"}, fit_ridge(*train)]
+    losses = {m["method"]: mean_absolute_error(vy, predict(m, vx)) for m in models}
+    champion = min(models, key=lambda m: losses[m["method"]]).copy()
+    champion["interval90"] = float(np.quantile(abs(vy - predict(champion, vx)), .9))
+    return champion, models, losses
+
+
+def benchmark(splits):
+    train, validation, (tx, ty) = splits
+    champion, models, losses = select_forecast(train, validation)
+    scale = np.abs(np.diff(train[1])).mean()
     scores = {}
-    scale = np.abs(np.diff(y)).mean()
     for model in models:
         predicted = predict(model, tx)
         scores[model["method"]] = {
-            "validation_mae": mean_absolute_error(vy, predict(model, vx)),
+            "validation_mae": losses[model["method"]],
             "test_mae": mean_absolute_error(ty, predicted),
             "test_rmse": float(np.sqrt(mean_squared_error(ty, predicted))),
-            "test_mase": float(np.mean(abs(ty - predicted)) / scale),
+            "test_mase": float(np.mean(abs(ty - predicted)) / scale) if scale else None,
         }
-    champion = min(models, key=lambda m: scores[m["method"]]["validation_mae"])
-    champion["interval90"] = float(np.quantile(abs(vy - predict(champion, vx)), .9))
     return champion, scores

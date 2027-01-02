@@ -22,11 +22,11 @@
       "validation_macro_f1": 0.78834096425896
     },
     "XGBoost": {
-      "validation_macro_f1": 0.734495451866488
+      "validation_macro_f1": 0.7383050952558827
     },
     "1D CNN": {
-      "validation_macro_f1": 0.7781663750271416,
-      "test_macro_f1": 0.6813886314593212
+      "validation_macro_f1": 0.7697913627079078,
+      "test_macro_f1": 0.680354359798575
     }
   },
   "test_runs": 24,

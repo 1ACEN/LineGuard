@@ -4,20 +4,27 @@ import json
 
 import joblib
 import numpy as np
-import torch
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.metrics import balanced_accuracy_score, f1_score, mean_absolute_error, r2_score
 from sklearn.multioutput import MultiOutputClassifier
-from torch import nn
-from torch.utils.data import DataLoader, TensorDataset
-from xgboost import XGBClassifier
 
 from .data import OUT, REPORT, ROOT
 
 
+def run_slices(groups):
+    """Prevent histories crossing run boundaries, including repeated run IDs."""
+    cuts = np.r_[0, 1 + np.flatnonzero(groups[1:] != groups[:-1]), len(groups)]
+    return [slice(a, b) for a, b in zip(cuts, cuts[1:]) if a != b]
+
+
 def _eval_1d_cnn(x_train: np.ndarray, y_train: np.ndarray, groups_train: np.ndarray,
-                 x_val: np.ndarray, y_val: np.ndarray, x_test_runs: np.ndarray, y_test_runs: np.ndarray) -> dict:
+                 x_val: np.ndarray, y_val: np.ndarray, groups_val: np.ndarray,
+                 x_test_runs: np.ndarray, y_test_runs: np.ndarray) -> dict:
     """Train a 1D CNN sequence classifier on fixed-length LG-D03 windows."""
+    import torch
+    from torch import nn
+    from torch.utils.data import DataLoader, TensorDataset
+
     torch.set_num_threads(2)
     torch.manual_seed(42)
     win = 16
@@ -33,8 +40,7 @@ def _eval_1d_cnn(x_train: np.ndarray, y_train: np.ndarray, groups_train: np.ndar
                 seqs.append(s)
                 ys.append(run_y[win - 1:])
         else:
-            for gid in np.unique(groups):
-                m = groups == gid
+            for m in run_slices(groups):
                 norm = (arr_x[m] - center) / scale
                 if len(norm) < win:
                     continue
@@ -43,7 +49,7 @@ def _eval_1d_cnn(x_train: np.ndarray, y_train: np.ndarray, groups_train: np.ndar
         return torch.tensor(np.concatenate(seqs), dtype=torch.float32), torch.tensor(np.concatenate(ys), dtype=torch.float32)
 
     tx, ty = make_seq(x_train, y_train, groups_train)
-    vx, vy = make_seq(x_val, y_val, None if x_val.ndim == 3 else np.zeros(len(x_val)))
+    vx, vy = make_seq(x_val, y_val, groups_val)
     tex, tey = make_seq(x_test_runs, y_test_runs)
 
     net = nn.Sequential(
@@ -68,6 +74,8 @@ def _eval_1d_cnn(x_train: np.ndarray, y_train: np.ndarray, groups_train: np.ndar
 
 
 def main():
+    from xgboost import XGBClassifier
+
     raw = ROOT / "data/raw/LG-D03"
     with gzip.open(raw / "marine_steam_plant_dataset.csv.gz", "rt") as f:
         columns = f.readline().strip().split(",")
@@ -77,7 +85,6 @@ def main():
     index = fault_names.index(label)
 
     with np.load(raw / "marine_steam_plant_dataset.npz") as d:
-        x_dev_full, y_dev_full, deg_full, groups_full = d["X"], d["Y"], d["X"][:, 13], d["run_id"].ravel()
         x, y_all, groups = d["X"][::10, :13], d["Y"][::10], d["run_id"].ravel()[::10]
         # Exclude latent_degradation_index (col 13 in X) and predict col 13 from cols 0..12
         deg_dev = d["X"][::10, 13]
@@ -106,7 +113,7 @@ def main():
 
     cnn_scores = _eval_1d_cnn(
         x[train], y[train], groups[train],
-        x[~train], y[~train],
+        x[~train], y[~train], groups[~train],
         test_runs_x, test_runs_y_all[:, :, index],
     )
     summary["1D CNN"] = {"validation_macro_f1": cnn_scores["validation_macro_f1"],

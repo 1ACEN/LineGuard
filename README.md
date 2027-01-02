@@ -4,6 +4,10 @@ LineGuard is a read-only decision-support application for boiler operations. It 
 
 The dashboard replays historical coal-fired boiler telemetry. The [held-out benchmark](reports/benchmark.json) reports **0.135 °C mean absolute error** for a 60-second ridge forecast. Carrying the last measured temperature forward gave **0.522 °C** on the same test split. The full dataset covers five days of operation at one boiler.
 
+## ML validation
+
+[Read the validation report](reports/validation.md) or [inspect the measured results](reports/validation.json). Ridge beat persistence on five expanding-window folds. The final-period MAE reduction was **74.23%** with a paired 95% block-bootstrap interval of **71.68–76.39%**. The unchanged model lost to persistence on an external simulated steam line. Fit and validate each new asset separately. The reliability check still misses most constant offsets.
+
 ## Choose a starting point
 
 | Goal | Where to begin |

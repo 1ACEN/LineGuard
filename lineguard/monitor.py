@@ -2,6 +2,8 @@ import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.ensemble import IsolationForest
 
+from .data import TARGET, WINDOW
+
 
 def residuals(model, samples):
     z = (np.atleast_2d(samples) - model["center"]) / model["scale"]
@@ -17,6 +19,14 @@ def fit_monitor(train, validation):
              "components": pca.components_.tolist()}
     scores = residuals(model, validation).mean(axis=1)
     model["threshold"] = float(np.quantile(scores, .99))
+    if TARGET in train and len(train) >= 60:
+        series = train[TARGET].to_numpy(dtype=float)
+        runs = np.diff(np.r_[0, np.flatnonzero(np.diff(series)) + 1, len(series)])
+        model["quality_limits"] = {
+            "step_c": float(np.quantile(np.abs(np.diff(series)), .9999, method="higher")),
+            "flat_samples": int(max(3, np.quantile(runs, .999, method="higher")+1)),
+            "span_c": float(np.max(np.abs(series[59:]-series[:-59]))),
+        }
     return model
 
 
@@ -74,3 +84,30 @@ def assess(model, values):
             "evidence": [{"tag": model["tags"][j], "share": float(residual[j] / max(residual.sum(), 1e-12))}
                          for j in np.argsort(-residual)[:3]],
             "action": "Review contributing instruments and the operating log." if score > model["threshold"] else "Continue monitoring."}
+
+
+def quality_check(values, monitor, scenario="historical"):
+    """Use fitted limits when available. Preserve legacy bundle semantics."""
+    values = np.asarray(values, dtype=float)
+    if values.shape != (60,):
+        raise ValueError("Expected a complete 60-sample history")
+    col = monitor["tags"].index(TARGET)
+    finite = np.isfinite(values).all()
+    shift = abs(float(np.mean(values)) - monitor["center"][col]) / monitor["scale"][col] if finite else None
+    limits = monitor.get("quality_limits")
+    if not finite:
+        status = "missing"
+    elif np.ptp(values) == 0:
+        status = "frozen"
+    elif shift > 2:
+        status = "distribution shift"
+    elif limits and np.ptp(values[-limits["flat_samples"]:]) == 0:
+        status = "frozen"
+    elif limits and np.max(np.abs(np.diff(values[-WINDOW-1:]))) > limits["step_c"]:
+        status = "abrupt step"
+    elif limits and abs(values[-1]-values[0]) > limits["span_c"]:
+        status = "excessive change"
+    else:
+        status = "within reference"
+    return {"scenario": scenario, "status": status, "mean_shift_sd": shift,
+            "guidance_available": status == "within reference"}

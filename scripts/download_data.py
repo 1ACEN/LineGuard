@@ -27,7 +27,7 @@ def restore(dataset, name, url, expected, algorithm):
         partial = Path(tmp.name)
     try:
         request = Request(url, headers={"User-Agent": "LineGuard-data-foundation/1"})
-        with urlopen(request, timeout=120) as response, partial.open("wb") as out:
+        with urlopen(request, timeout=300) as response, partial.open("wb") as out:
             copyfileobj(response, out)
         if checksum(partial) != expected:
             raise ValueError(f"Checksum mismatch: {name}")

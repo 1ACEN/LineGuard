@@ -104,7 +104,7 @@ def main():
     coolprop_check = evaluate_coolprop_agreement(test)
 
     bundle = {"inputs": PROCESS_INPUTS, "eff_model": eff_model, "coal_model": coal_model,
-              "defaults": df[PROCESS_INPUTS].median().to_dict()}
+              "defaults": train[PROCESS_INPUTS].median().to_dict()}
     OUT.mkdir(exist_ok=True)
     REPORT.mkdir(exist_ok=True)
     tmp = OUT / "twin.tmp"
