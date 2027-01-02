@@ -37,14 +37,13 @@ def compare(model, x, y, local, mask=None, block=120):
     return result
 
 
-def equipment(raw, forecast):
+def destinations(raw, forecast):
     # Same sampling and horizon on external simulated TS42. Use instant observations.
     line = pd.read_csv(RAW / "LG-D06/example_data.csv", sep=";", usecols=["t", "TS42"])
     if not line.t.diff().iloc[1:].eq(1).all():
         raise ValueError("Nonuniform SLIDe grid")
     ts = line.TS42.to_numpy()[::5]
-    local = fit_ridge(*windows(ts, 0, len(ts) * 70 // 100))
-    steam = compare(forecast, *windows(ts, len(ts) * 85 // 100, len(ts)), local=local)
+    yield "D01_to_D06_60s", forecast, ts, 12, 120, None
 
     # Other power-plant record. Keep the coarser ten-minute grid, refit on D01 only.
     with (
@@ -59,13 +58,7 @@ def equipment(raw, forecast):
         raise ValueError("Nonuniform LG-D02 grid")
     source = raw[TARGET].to_numpy()[: len(raw) * 70 // 100 : 120]
     other = plant[col].to_numpy()
-    coarse = compare(
-        fit_ridge(*one_step(source)),
-        *one_step(other[len(other) * 85 // 100 :]),
-        local=fit_ridge(*one_step(other[: len(other) * 70 // 100])),
-        block=144,
-    )
-    coarse["source_training_examples"] = len(source) - WINDOW
+    yield "D01_to_D02_600s", fit_ridge(*one_step(source)), other, 1, 144, None
 
     # Two simulated boilers in one plant. Filter only by status known at issuance.
     with ZipFile(RAW / "LG-D04/lbnl.zip") as z:
@@ -85,18 +78,32 @@ def equipment(raw, forecast):
     a, b = len(plant) * 70 // 100, len(plant) * 85 // 100
     first = fit_ridge(*one_step(plant.BOI_SW_TEMP_1.to_numpy()[:a]))
     second = plant.BOI_SW_TEMP_2.to_numpy()
-    boiler_pair = compare(
-        first,
-        *one_step(second[b:]),
-        local=fit_ridge(*one_step(second[:a])),
-        mask=plant.BOI_STA_2.to_numpy()[b + WINDOW - 1 : -1] == 1,
-        block=1440,
+    active = plant.BOI_STA_2.to_numpy()[b + WINDOW - 1 : -1] == 1
+    yield "D04_boiler1_to_boiler2_60s", first, second, 1, 1440, active
+
+
+def destination_splits(series, horizon):
+    if not np.isfinite(series).all():
+        raise ValueError("Nonfinite destination series")
+    a, b = len(series) * 70 // 100, len(series) * 85 // 100
+    bounds = [(0, a), (a, b), (b, len(series))]
+    return [
+        one_step(series[i:j]) if horizon == 1 else windows(series, i, j)
+        for i, j in bounds
+    ]
+
+
+def equipment(raw, forecast):
+    scores = {}
+    for key, model, series, horizon, block, mask in destinations(raw, forecast):
+        train, _, test = destination_splits(series, horizon)
+        scores[key] = compare(
+            model, *test, local=fit_ridge(*train), mask=mask, block=block
+        )
+    scores["D01_to_D02_600s"]["source_training_examples"] = (
+        len(raw[TARGET].to_numpy()[: len(raw) * 70 // 100 : 120]) - WINDOW
     )
-    return {
-        "D01_to_D06_60s": steam,
-        "D01_to_D02_600s": coarse,
-        "D04_boiler1_to_boiler2_60s": boiler_pair,
-    }
+    return scores
 
 
 def cluster_scores(truth, pred, sampled):

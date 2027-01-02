@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const proxy = {
-  '^/api/(health|models|replay|subsystems|incidents|reliability|aiops/drift|predict/(forecast|anomaly)|calculate/cost|benchmarks/)':
+  '^/api/(health|models|replay|subsystems|incidents|reliability|aiops/drift|predict/(forecast|anomaly|equipment)|calculate/cost|benchmarks/)':
     {
       target: 'http://127.0.0.1:8765',
       rewrite: (url: string) => url.replace(/^\/api/, ''),

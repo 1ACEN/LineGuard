@@ -6,6 +6,8 @@
 
 [Machine-readable results](validation.json) · [Python runner](../lineguard/validation/) · [Regression tests](../tests/test_validation.py) · [Dataset register](../data/metadata/dataset_registry.csv)
 
+> **Follow-up.** [Sensor bias, equipment adaptation and interval calibration](followup.md) evaluates the changes made after this baseline. The figures below describe the original validation.
+
 ## Scope and outcomes
 
 All nine requested investigations ran. The primary subject is the LG-D01 forecast and its monitoring path. The study includes additional classifier, reliability and transfer checks. Evidence for a new physical installation remains open.

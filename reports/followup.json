@@ -1,0 +1,260 @@
+{
+  "source": {
+    "origin": "https://www.kaggle.com/api/v1/datasets/download/nikitamanaenkov/time-series-of-industrial-boiler-operations",
+    "archive": "sha256:0b95950387b90903a5f1f875edf5a1ff94bc580180590f4220371e74563951e7",
+    "rows": 86400,
+    "sensors": 30,
+    "first": "2022-03-27 14:28:54",
+    "last": "2022-04-01 14:28:49",
+    "cadence_seconds": 5,
+    "missing": 30,
+    "profile_match": true
+  },
+  "equipment_archives": {
+    "LG-D02/download.zip": "sha256:505f71b71f415113afd93c2f31aa683f3aeb87197ae95ece8eb4b9993e347dc5",
+    "LG-D04/lbnl.zip": "sha256:b91161cba8d69ac07c9c19c673dedd465f24c38a5ce7c6e4d5437b7124c35736",
+    "LG-D06/example_data.csv": "sha256:b132aa56c6894fc7ee8f40e7cceafaf77bb58f10bd6452d5548e8bab4a4d9240"
+  },
+  "sensor_bias": {
+    "sensor_proxy": {
+      "inputs": 29,
+      "validation_median_abs_limit_c": 7.770554267143098,
+      "test_mae_c": 2.2643127274263075
+    },
+    "n_baseline_allowed": 175,
+    "n_with_prior": 174,
+    "step_limit_c": 0.5400000000000205,
+    "reference_noise_sd_c": 0.2,
+    "seed": 403,
+    "unchanged_windows": 12841,
+    "additional_blocks": 0,
+    "by_offset_c": {
+      "-2.0": {
+        "original_gate": 0,
+        "sensor_proxy": 4,
+        "observable_onset": 174,
+        "preexisting_no_reference": 0,
+        "paired_reference": 175,
+        "common_mode": 0
+      },
+      "-1.0": {
+        "original_gate": 0,
+        "sensor_proxy": 4,
+        "observable_onset": 171,
+        "preexisting_no_reference": 0,
+        "paired_reference": 175,
+        "common_mode": 0
+      },
+      "-0.5": {
+        "original_gate": 0,
+        "sensor_proxy": 3,
+        "observable_onset": 45,
+        "preexisting_no_reference": 0,
+        "paired_reference": 0,
+        "common_mode": 0
+      },
+      "0.0": {
+        "original_gate": 0,
+        "sensor_proxy": 2,
+        "observable_onset": 0,
+        "preexisting_no_reference": 0,
+        "paired_reference": 0,
+        "common_mode": 0
+      },
+      "0.5": {
+        "original_gate": 1,
+        "sensor_proxy": 2,
+        "observable_onset": 39,
+        "preexisting_no_reference": 0,
+        "paired_reference": 0,
+        "common_mode": 0
+      },
+      "1.0": {
+        "original_gate": 4,
+        "sensor_proxy": 4,
+        "observable_onset": 172,
+        "preexisting_no_reference": 0,
+        "paired_reference": 175,
+        "common_mode": 0
+      },
+      "2.0": {
+        "original_gate": 14,
+        "sensor_proxy": 5,
+        "observable_onset": 174,
+        "preexisting_no_reference": 0,
+        "paired_reference": 175,
+        "common_mode": 0
+      }
+    }
+  },
+  "intervals": {
+    "fixed": {
+      "n": 12925,
+      "coverage": 0.8772920696324952,
+      "coverage_ci95": [
+        0.8584119922630561,
+        0.895862669245648
+      ],
+      "mean_width": 0.519636253170165,
+      "interval_score": 0.759974491835215,
+      "six_period_coverage": [
+        0.8510440835266821,
+        0.8704735376044568,
+        0.8221912720519963,
+        0.903435468895079,
+        0.9206128133704735,
+        0.8960074280408542
+      ]
+    },
+    "adaptive": {
+      "n": 12925,
+      "coverage": 0.8998065764023211,
+      "coverage_ci95": [
+        0.8888955512572534,
+        0.9104061895551258
+      ],
+      "mean_width": 0.5773915009309549,
+      "interval_score": 0.7538117968148087,
+      "six_period_coverage": [
+        0.8960556844547564,
+        0.9006499535747446,
+        0.9011142061281338,
+        0.9052924791086351,
+        0.8895078922934077,
+        0.9062209842154132
+      ]
+    },
+    "accepted_only": {
+      "n": 12532,
+      "coverage": 0.9015320778806256
+    },
+    "walk_forward": [
+      {
+        "end": 44064,
+        "n": 7309,
+        "fixed": 0.8921877137775346,
+        "adaptive": 0.9002599534820085
+      },
+      {
+        "end": 51408,
+        "n": 7309,
+        "fixed": 0.8575728553837735,
+        "adaptive": 0.8977972362840334
+      },
+      {
+        "end": 58752,
+        "n": 7309,
+        "fixed": 0.9335066356546723,
+        "adaptive": 0.8994390477493501
+      },
+      {
+        "end": 66096,
+        "n": 7309,
+        "fixed": 0.9232453139964427,
+        "adaptive": 0.9012176768367766
+      },
+      {
+        "end": 73440,
+        "n": 7309,
+        "fixed": 0.8641401012450404,
+        "adaptive": 0.8990285948830209
+      }
+    ]
+  },
+  "equipment": {
+    "D01_to_D06_60s": {
+      "n": 2557,
+      "validation_mae": {
+        "persistence": 0.0898221129348999,
+        "ridge": 0.06193720176896199
+      },
+      "selected": "ridge",
+      "horizon_steps": 12,
+      "online_choices": {
+        "persistence": 35,
+        "source": 0,
+        "mean_6": 1476,
+        "mean_24": 1046
+      },
+      "test_mae": {
+        "unchanged": 0.1243720568113547,
+        "persistence": 0.05733066229661874,
+        "online": 0.04564460062772851,
+        "onboarded": 0.05050152616276773
+      },
+      "online_gain_ci95": [
+        0.010269867120463586,
+        0.012987861459397601
+      ],
+      "onboarded_gain_ci95": [
+        0.005225387787993693,
+        0.008411873235634396
+      ]
+    },
+    "D01_to_D02_600s": {
+      "n": 7490,
+      "validation_mae": {
+        "persistence": 0.29195400429224894,
+        "ridge": 0.16960087224196274
+      },
+      "selected": "ridge",
+      "horizon_steps": 1,
+      "online_choices": {
+        "persistence": 7490,
+        "source": 0,
+        "mean_6": 0,
+        "mean_24": 0
+      },
+      "test_mae": {
+        "unchanged": 0.37157180264879686,
+        "persistence": 0.29868347256325894,
+        "online": 0.29868347256325894,
+        "onboarded": 0.17130485164168752
+      },
+      "online_gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "onboarded_gain_ci95": [
+        0.12116655383733975,
+        0.1338912999956967
+      ]
+    },
+    "D04_boiler1_to_boiler2_60s": {
+      "n": 78807,
+      "validation_mae": {
+        "persistence": 4.840559848842951e-09,
+        "ridge": 2.22945330675755e-05
+      },
+      "selected": "persistence",
+      "horizon_steps": 1,
+      "online_choices": {
+        "persistence": 68485,
+        "source": 10307,
+        "mean_6": 10,
+        "mean_24": 5
+      },
+      "test_mae": {
+        "unchanged": 0.0024258855262484667,
+        "persistence": 0.002459612744324733,
+        "online": 0.002409079422841679,
+        "onboarded": 0.002459612744324733
+      },
+      "active_n": 2210,
+      "active_mae": {
+        "unchanged": 0.05668149680735983,
+        "persistence": 0.06858691047420787,
+        "online": 0.05959932099930634,
+        "onboarded": 0.06858691047420787
+      },
+      "online_gain_ci95": [
+        -3.5756793782194815e-05,
+        0.0001468625771836318
+      ],
+      "onboarded_gain_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

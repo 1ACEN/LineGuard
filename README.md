@@ -6,7 +6,9 @@ The dashboard replays historical coal-fired boiler telemetry. The [held-out benc
 
 ## ML validation
 
-[Read the validation report](reports/validation.md) or [inspect the measured results](reports/validation.json). Ridge beat persistence on five expanding-window folds. The final-period MAE reduction was **74.23%** with a paired 95% block-bootstrap interval of **71.68–76.39%**. The unchanged model lost to persistence on an external simulated steam line. Fit and validate each new asset separately. The reliability check still misses most constant offsets.
+[Read the validation report](reports/validation.md) or [inspect the measured results](reports/validation.json). Ridge beat persistence on five expanding-window folds. The final-period MAE reduction was **74.23%** with a paired 95% block-bootstrap interval of **71.68–76.39%**. The unchanged model lost to persistence on an external simulated steam line. Fit and validate each new asset separately. A constant offset present from startup needs a trusted reference.
+
+The [follow-up study](reports/followup.md) includes an offset test in the Command Centre, adaptive prediction intervals and three equipment comparisons. The adaptive 90% interval covered **89.98% of 12,925 forecasts**, up from 87.73%, with a 0.058 °C increase in average width. The onset check caught all 174 injected +2 °C shifts with earlier history. Sensor redundancy was simulated. [Inspect the results and data sources](reports/followup.json).
 
 ## Choose a starting point
 

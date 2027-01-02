@@ -5,6 +5,7 @@ import { createServer } from 'vite'
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
 await server.listen()
 const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'chrome' : undefined),
   args: ['--enable-unsafe-swiftshader'],
 })

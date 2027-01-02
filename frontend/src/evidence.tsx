@@ -21,6 +21,8 @@ import {
   clock,
   connectedIncident,
   fixed,
+  interval,
+  intervalLabel,
   nextMinute,
   replayPreview,
   request,
@@ -38,10 +40,15 @@ export const scenarioLabels: Record<Scenario, string> = {
   missing: 'Missing',
   frozen: 'Frozen',
   bias: 'Bias ramp',
+  offset: '+2 °C offset',
 }
 const reasons: Record<string, string> = {
   missing: 'The window contains a missing outlet temperature reading.',
-  frozen: 'The outlet temperature stayed constant across all 60 readings.',
+  frozen: 'The outlet temperature stayed constant for an unusually long period.',
+  'abrupt step': 'A recent temperature jump exceeds the training limit.',
+  'excessive change': 'The five-minute temperature change exceeds the training range.',
+  'suspected offset': 'A sustained jump was detected. Compare the sensor with a trusted reference before resuming.',
+  'offset unresolved': 'The onset check could not establish the offset. An independent reference is needed.',
   'distribution shift': 'The average temperature moved outside the model’s reference range.',
   'within reference': 'The window met the input quality checks.',
 }
@@ -148,8 +155,8 @@ export function ForecastCard({ replay }: { replay: Replay }) {
             {estimate.model}
           </p>
           <div className="interval-value">
-            {estimate.validation_interval90_c.map((v) => fixed(v)).join(' – ')} °C{' '}
-            <span>90% validation interval</span>
+            {interval(estimate).map((v) => fixed(v)).join(' – ')} °C{' '}
+            <span>{intervalLabel(estimate)}</span>
           </div>
         </>
       ) : (
@@ -507,8 +514,9 @@ export function ReliabilityTest({ replay }: { replay: Replay }) {
         <ScenarioSelector replay={replay} />
         <SteamChart rows={rows.slice(-120)} forecast={replay.sample?.forecast} preview={preview} />
         <p className="lg-muted">
-          The check uses the last 60 prepared readings. The preview shows how the selected test changes
-          those readings. The historical series is preserved.
+          The offset test adds 2 °C to the last 60 readings and compares them with up to 60 earlier
+          readings. A jump can also reflect a process change. A bias present from startup needs an
+          independent reference. The historical series is preserved.
         </p>
       </section>
       <aside className="overview-aside">

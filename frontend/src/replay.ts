@@ -1,3 +1,4 @@
+import calibration from './calibration.json'
 export const TARGET = 'TE_8332A.AV_0#'
 export const REPOSITORY = 'https://github.com/1ACEN/LineGuard'
 export const systems = [
@@ -9,7 +10,7 @@ export const systems = [
   { key: 'induced_draft', label: 'Induced draft fan', tag: 'YFJ3_ZD1.AV_0#', part: 'Exhaust duct' },
 ] as const
 export type System = (typeof systems)[number]['key']
-export const scenarios = ['historical', 'missing', 'frozen', 'bias'] as const
+export const scenarios = ['historical', 'missing', 'frozen', 'bias', 'offset'] as const
 export type Scenario = (typeof scenarios)[number]
 export type Row = {
   date: string
@@ -30,6 +31,8 @@ export type Forecast = {
   horizon_s: number
   model: string
   validation_interval90_c: [number, number]
+  prediction_interval90_c?: [number, number]
+  interval_method?: string
 }
 export type Drift = {
   columns_checked: number
@@ -137,16 +140,31 @@ export async function request<T>(path: string, signal?: AbortSignal, payload?: u
   return (await response.json()) as T
 }
 
+export const interval = (f: Forecast) => f.prediction_interval90_c ?? f.validation_interval90_c
+export const intervalLabel = (f: Forecast) =>
+  f.interval_method?.startsWith('adaptive ') ? 'Adaptive 90% prediction interval' : 'Fixed 90% prediction interval'
+
 export function recorded(data: Dataset, cursor: number, scenario: Scenario): Sample {
   const position = cursor - data.reference.start
   const snapshot = data.reference.snapshots[cursor]
+  const compatible = calibration.release === data.manifest.release
+  const width = compatible ? calibration.width[cursor] : null
+  const flagged = compatible && calibration.offsetAlerts.includes(cursor)
+  const estimate = snapshot?.forecast
+  const offsetCheck: Quality = {
+    scenario: 'offset', guidance_available: false, mean_shift_sd: null,
+    status: flagged ? 'suspected offset' : 'offset unresolved',
+  }
   return {
     cursor,
     rows: data.reference.rows.slice(Math.max(0, position - 159), position + 1),
-    quality: snapshot?.quality[scenario] ?? null,
+    quality: snapshot && scenario === 'offset' ? offsetCheck : snapshot?.quality[scenario] ?? null,
     forecast:
       scenario === 'historical' && snapshot?.quality.historical.guidance_available
-        ? snapshot.forecast
+        ? width && estimate
+          ? { ...estimate, interval_method: 'adaptive replay',
+              prediction_interval90_c: [estimate.temperature_c - width, estimate.temperature_c + width] }
+          : snapshot.forecast
         : null,
     drift: snapshot?.drift ?? null,
     assessment: null,
@@ -159,13 +177,16 @@ export type Connection = { archive: Archive; version: string; initialTime: strin
 export async function connect(data: Dataset, signal: AbortSignal): Promise<Connection> {
   const [status, model, archive, replay] = await Promise.all([
     request<Health>('/api/health', signal),
-    request<{ version: string }>('/api/models', signal),
+    request<{ version: string; training_source?: string; horizon_seconds?: number; window_readings?: number; forecast_selected?: string }>('/api/models', signal),
     request<Archive>('/source/v1/telemetry/schema', signal),
     request<{ trace: Row[]; total: number }>('/api/replay?offset=0&count=1', signal),
   ])
   if (
     status.status !== 'ready' ||
-    status.version !== data.manifest.release ||
+    (status.version !== data.manifest.release &&
+      !(model.training_source === data.manifest.source && model.horizon_seconds === 60 &&
+        model.window_readings === 24 && model.forecast_selected === data.manifest.model &&
+        replay.total === data.manifest.total)) ||
     model.version !== status.version ||
     archive.source_version !== data.manifest.source ||
     replay.trace[0]?.date !== data.reference.rows[0]?.date
@@ -233,7 +254,7 @@ export async function connectedSample(
     quality?.guidance_available &&
     temperatures.length === 24 &&
     temperatures.every(Number.isFinite)
-      ? request<Forecast>('/api/predict/forecast', signal, { temperature_c: temperatures })
+      ? request<Forecast>('/api/predict/forecast', signal, { temperature_c: temperatures, replay_offset: cursor })
       : null,
     request<Assessment>('/api/predict/anomaly', signal, { sensors: replay.last_reading }),
   ])
@@ -299,6 +320,7 @@ export function replayPreview(rows: Row[], scenario: Scenario): (number | null)[
   const values = rows.slice(-60).map((row) => row.temperature_c)
   if (values.length < 60 || scenario === 'historical') return []
   if (scenario === 'frozen') return values.map(() => values[0])
+  if (scenario === 'offset') return values.map((v) => v + 2)
   if (scenario === 'missing') return values.map((v, i) => (i === 59 ? null : v))
   return values.map((v, i) => v + (i * 20) / 59)
 }

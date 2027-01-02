@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 import duckdb
 import numpy as np
 
-from .data import HORIZON, OUT, REPORT, TARGET, WINDOW, prepare, windows
+from .data import HORIZON, OUT, REPORT, ROOT, TARGET, WINDOW, prepare, windows
 from .diagnostics import correlate_incident
 from .forecast import benchmark, predict, series_diagnostics
 from .monitor import assess, evaluate_monitor, fit_monitor, residuals
@@ -49,7 +49,11 @@ def main():
         "forecast_lag_shap_mean_abs": lag_shap,
         "anomaly_injection_benchmark": assessment,
     }
-    bundle = {"forecast": forecast, "monitor": monitor, "evaluation": report}
+    # prepare() verified the raw archive against this manifest before training.
+    files = json.loads((ROOT / "data/metadata/LG-D01.figshare.json").read_text())["files"]
+    raw = next(f for f in files if f["name"] == "xinan_uncompleted_data.csv.zip")
+    bundle = {"forecast": forecast, "monitor": monitor, "evaluation": report,
+              "training_source": "md5:" + raw["computed_md5"]}
     version = hashlib.sha256(json.dumps(bundle, sort_keys=True).encode()).hexdigest()[:16]
     bundle["version"] = version
 

@@ -1,7 +1,8 @@
 """LineGuard FastAPI inference, diagnostics, thermodynamics, optimization, and AIOps API."""
-from functools import lru_cache
 import json
+from functools import lru_cache
 from time import perf_counter
+from typing import Literal
 
 import numpy as np
 import pandas as pd
@@ -11,16 +12,22 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 from .aiops import compute_drift_summary
-from .data import OUT, REPORT, TARGET, WINDOW
+from .calibration import check_bias, replay_widths, route_history, width_from_history
+from .data import HORIZON, OUT, REPORT, TARGET, WINDOW
 from .diagnostics import correlate_incident, subsystem_status
 from .economics import Scenario, compare
 from .forecast import predict
 from .monitor import assess, quality_check
 from .optimization import Allocation, PlantOptimization, allocate, optimize_plant
-from .physics import direct_efficiency, excess_air_percent, indirect_dry_flue_loss_percent, steam_properties
+from .physics import (
+    direct_efficiency,
+    excess_air_percent,
+    indirect_dry_flue_loss_percent,
+    steam_properties,
+)
 from .security import assess_security
-from .twin import simulate_process_response
 from .telemetry import router as telemetry_router
+from .twin import simulate_process_response
 
 app = FastAPI(title="LineGuard", version="2.0")
 app.include_router(telemetry_router)
@@ -59,7 +66,38 @@ def replay(version):
     return pd.read_parquet(OUT / version / "replay.parquet")
 
 
+class BiasRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    temperature_c: list[FiniteFloat] = Field(min_length=60, max_length=120)
+    reference_c: list[FiniteFloat] | None = Field(
+        default=None, min_length=60, max_length=60
+    )
+    tolerance_c: FiniteFloat = Field(default=0.5, gt=0)
+
+
+class EquipmentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    asset_id: Literal["D01_to_D06_60s", "D01_to_D02_600s", "D04_boiler1_to_boiler2_60s"]
+    sample_seconds: int = Field(gt=0)
+    prior_readings: list[FiniteFloat] | None = Field(
+        default=None,
+        min_length=1,
+        max_length=720 + HORIZON - 1,
+        description="Optional samples directly before readings, enables online comparison",
+    )
+    readings: list[FiniteFloat] = Field(min_length=WINDOW, max_length=WINDOW)
+
+
 class History(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    asset_id: Literal["zhejiang-boiler-01"] = "zhejiang-boiler-01"
+    replay_offset: int | None = Field(default=None, ge=WINDOW - 1)
+    prior_temperature_c: list[FiniteFloat] | None = Field(
+        default=None,
+        min_length=HORIZON,
+        max_length=86400 - WINDOW,
+        description="Contiguous 5-second readings immediately before the 24 forecast inputs",
+    )
     temperature_c: list[FiniteFloat] = Field(min_length=WINDOW, max_length=WINDOW)
 
 
@@ -101,18 +139,113 @@ def prometheus():
 @app.get("/models")
 def models():
     m = bundle(active())
-    return {"version": m["version"], "sensors": m["monitor"]["tags"], **m["evaluation"]}
+    return {
+        "version": m["version"],
+        "training_source": m.get("training_source"),
+        "sensors": m["monitor"]["tags"],
+        **m["evaluation"],
+    }
+
+
+@lru_cache(maxsize=2)
+def calibrated_widths(version):
+    frame = replay(version)
+    return replay_widths(
+        frame[TARGET], frame["forecast_c"], bundle(version)["forecast"]["interval90"]
+    )
 
 
 @app.post("/predict/forecast")
 def forecast(history: History):
-    m = bundle(active())["forecast"]
+    version = active()
+    m = bundle(version)["forecast"]
+    width = m["interval90"]
+    method = "fixed validation"
+    i = history.replay_offset
+    if history.prior_temperature_c is not None:
+        if i is not None:
+            raise HTTPException(
+                422, "Supply prior temperatures or a replay offset, never both"
+            )
+        width = width_from_history(
+            m, history.prior_temperature_c + history.temperature_c
+        )
+        method = "adaptive history"
+    elif i is not None:
+        df = replay(version)
+        if i >= len(df) or not np.allclose(
+            df[TARGET].iloc[i - WINDOW + 1 : i + 1],
+            history.temperature_c,
+            rtol=0,
+            atol=1e-7,
+        ):
+            raise HTTPException(
+                422, "Replay origin and submitted temperatures do not agree"
+            )
+        width = float(calibrated_widths(version)[i])
+        method = "adaptive replay"
     result = float(predict(m, history.temperature_c)[0])
     return {
         "temperature_c": result,
         "horizon_s": 60,
         "model": m["method"],
+        "interval_method": method,
         "validation_interval90_c": [result - m["interval90"], result + m["interval90"]],
+        "prediction_interval90_c": [result - width, result + width],
+    }
+
+
+@app.post("/predict/equipment")
+def predict_equipment(req: EquipmentRequest):
+    try:
+        profiles = json.loads(
+            (OUT / "equipment_profiles.json").read_text(encoding="utf-8")
+        )
+        spec = profiles[req.asset_id]
+    except (FileNotFoundError, KeyError, json.JSONDecodeError) as exc:
+        raise HTTPException(503, "Build validated equipment profiles first") from exc
+    if req.sample_seconds != spec["sample_seconds"]:
+        raise HTTPException(422, "Wrong sample spacing for this equipment profile")
+    result = {
+        "asset_id": req.asset_id,
+        "units": spec["units"],
+        "horizon_s": spec["horizon_s"],
+        "method": spec["model"]["method"],
+        "benchmark_only": True,
+        "forecast": float(predict(spec["model"], req.readings)[0]),
+    }
+    if req.prior_readings is not None:
+        if "source_model" not in spec:
+            raise HTTPException(
+                503, "Rebuild equipment profiles for the online comparison"
+            )
+        value, expert = route_history(
+            spec["source_model"],
+            req.prior_readings + req.readings,
+            spec["horizon_s"] // req.sample_seconds,
+        )
+        result["online_comparison"] = {"method": expert, "forecast": value}
+    return result
+
+
+@app.post("/reliability/bias")
+def sensor_bias(req: BiasRequest):
+    m = bundle(active())["monitor"]
+    step = m.get("quality_limits", {}).get("step_c")
+    onset = check_bias(req.temperature_c, step)
+    paired = (
+        check_bias(req.temperature_c, step, req.reference_c, req.tolerance_c)
+        if req.reference_c is not None
+        else None
+    )
+    quality = quality_check(req.temperature_c[-60:], m)
+    return {
+        "onset": onset,
+        "reference": paired,
+        "input_status": quality["status"],
+        "guidance_available": quality["guidance_available"]
+        and not onset["detected"]
+        and not (paired and paired["detected"]),
     }
 
 
@@ -346,20 +479,35 @@ def history(offset: int = 0, count: int = 240):
 
 @app.get("/reliability")
 def reliability(offset: int = 0, scenario: str = "historical"):
-    df = replay(active())
+    version = active()
+    df = replay(version)
     if not 0 <= offset <= len(df) - 60:
         raise HTTPException(422, "A complete 60-sample window is required")
-    values = df[TARGET].iloc[offset:offset + 60].to_numpy(copy=True)
+    values = df[TARGET].iloc[offset : offset + 60].to_numpy(copy=True)
     if scenario == "missing":
         values[-1] = np.nan
     elif scenario == "frozen":
         values[:] = values[0]
     elif scenario == "bias":
         values += np.linspace(0, 20, len(values))
+    elif scenario == "offset":
+        values += 2.0
     elif scenario != "historical":
         raise HTTPException(422, "Unknown replay scenario")
-    m = bundle(active())["monitor"]
-    return quality_check(values, m, scenario)
+    m = bundle(version)["monitor"]
+    result = quality_check(values, m, scenario)
+    if np.isfinite(values).all():
+        prior = df[TARGET].iloc[max(0, offset - 60) : offset].to_numpy()
+        bias = check_bias(
+            np.r_[prior, values], m.get("quality_limits", {}).get("step_c")
+        )
+        result["bias_check"] = bias
+        if bias["detected"] and result["guidance_available"]:
+            result.update(status="suspected offset", guidance_available=False)
+    if scenario == "offset" and result["guidance_available"]:
+        # A simulated input never authorizes guidance, even without enough history.
+        result.update(status="offset unresolved", guidance_available=False)
+    return result
 
 
 @app.get("/aiops/drift")

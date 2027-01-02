@@ -8,6 +8,7 @@ await server.listen()
 const origin = server.resolvedUrls.local[0]
 const root = (path) => new URL(path, origin).href
 const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   channel: process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'chrome' : undefined),
   args: ['--enable-unsafe-swiftshader'],
 })
@@ -44,6 +45,10 @@ try {
     .getByRole('button', { name: 'Sensor reliability test', exact: true })
   await storyTest.click()
   await page.locator('#incident .forecast-value').waitFor()
+  await page.locator('#incident .interval-value').getByText('Adaptive 90% prediction interval').waitFor()
+  await button('+2 °C offset').click()
+  await page.locator('#incident').getByText(/A sustained jump was detected/).waitFor()
+  assert.equal(await page.locator('#incident .forecast-value').count(), 0)
   await button('Frozen').click()
   await page.locator('#incident').getByText('Guidance suspended', { exact: true }).waitFor()
   assert.equal(await page.locator('#incident .forecast-value').count(), 0)

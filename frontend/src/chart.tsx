@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { clock, fixed, nextMinute, type Forecast, type Row } from './replay'
+import { clock, fixed, interval, intervalLabel, nextMinute, type Forecast, type Row } from './replay'
 
 type Series = { name: string; values: (number | null)[]; color: string; dash?: string }
 const cyan = '#89c6d2'
@@ -37,7 +37,7 @@ export function Chart({
     line.values.filter((value): value is number => typeof value === 'number'),
   )
   if (threshold !== undefined) values.push(threshold)
-  if (forecast) values.push(forecast.temperature_c, ...forecast.validation_interval90_c)
+  if (forecast) values.push(forecast.temperature_c, ...interval(forecast))
   if (!values.length)
     return <p className="chart-empty">No recorded values for this sensor in the selected window.</p>
   const max = Math.max(...values),
@@ -142,7 +142,7 @@ export function Chart({
         {forecast && (
           <g>
             <path
-              d={`M${x(current)},${y(last.temperature_c)}L${x(end)},${y(forecast.validation_interval90_c[1])}V${y(forecast.validation_interval90_c[0])}Z`}
+              d={`M${x(current)},${y(last.temperature_c)}L${x(end)},${y(interval(forecast)[1])}V${y(interval(forecast)[0])}Z`}
               fill="#e99a4637"
             />
             <line
@@ -168,7 +168,7 @@ export function Chart({
         {forecast && (
           <span>
             <i style={{ background: amber }} />
-            60 s forecast · 90% validation interval
+            60 s forecast · {intervalLabel(forecast)}
           </span>
         )}
         {threshold !== undefined && (

@@ -50,12 +50,16 @@ if page in ("Boiler operations", "Incident review"):
     offset = st.sidebar.slider("Replay start sample", 0, total - 240, 0)
     data = call("/replay", offset=offset)
     trace = pd.DataFrame(data["trace"])
-    scenario = st.sidebar.selectbox("Telemetry scenario", ["historical", "missing", "frozen", "bias"])
+    scenario = st.sidebar.selectbox("Telemetry scenario", ["historical", "missing", "frozen", "bias", "offset"])
     reliability = call("/reliability", offset=offset + 180, scenario=scenario)
     st.title(page)
     st.caption(f"{trace.date.iloc[0]}  —  {trace.date.iloc[-1]} · Source clock")
     assessment = call("/predict/anomaly", {"sensors": data["last_reading"]})
-    future = call("/predict/forecast", {"temperature_c": trace.temperature_c.tail(24).tolist()})
+    if scenario != "historical":
+        reliability["guidance_available"] = False
+    future = (call("/predict/forecast", {"temperature_c": trace.temperature_c.tail(24).tolist(),
+                                         "replay_offset": offset+239})
+              if reliability["guidance_available"] else None)
     incident_list = call("/incidents")
     subs = call_optional("/subsystems", offset=offset + 239)
 
@@ -71,6 +75,9 @@ if page in ("Boiler operations", "Incident review"):
             "One-minute forecast",
             f"{future['temperature_c']:.2f} °C" if reliability["guidance_available"] else "Suspended",
         )
+        if future and "prediction_interval90_c" in future:
+            low, high = future["prediction_interval90_c"]
+            st.caption(f"Adaptive 90% prediction interval · {low:.2f}–{high:.2f} °C")
         c3.metric("Telemetry", reliability["status"].title())
         c4.metric("Correlated incidents", len(incident_list))
 
